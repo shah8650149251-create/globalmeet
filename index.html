@@ -17,7 +17,7 @@
     }
     .app { position: relative; width: 100%; height: 100dvh; display: flex; flex-direction: column; }
 
-    /* Remote Video Fullscreen */
+    /* Remote Video */
     #remoteVideo {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; background: #0f172a; z-index: 1;
@@ -47,8 +47,8 @@
 
     /* Local PiP Video */
     .local-wrap {
-      position: absolute; top: 68px; right: 14px; z-index: 10;
-      width: 108px; height: 152px; border-radius: 16px; overflow: hidden;
+      position: absolute; top: 102px; right: 12px; z-index: 10;
+      width: 104px; height: 146px; border-radius: 16px; overflow: hidden;
       border: 2px solid rgba(255,255,255,0.28);
       background: #1e293b; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
@@ -58,60 +58,85 @@
     .topbar {
       position: relative; z-index: 12;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px;
-      background: linear-gradient(to bottom, rgba(11,15,25,0.85), transparent);
+      padding: 10px 12px 6px;
+      background: linear-gradient(to bottom, rgba(11,15,25,0.9), transparent);
+      gap: 6px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .brand-title { font-weight: 800; font-size: 18px; letter-spacing: 0.2px; }
+    .brand { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .brand-title { font-weight: 800; font-size: 17px; letter-spacing: 0.2px; }
     .online-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11px; background: rgba(15,23,42,0.75);
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; background: rgba(15,23,42,0.8);
       border: 1px solid rgba(255,255,255,0.12);
-      padding: 4px 9px; border-radius: 999px; color: #cbd5e1;
+      padding: 3px 8px; border-radius: 999px; color: #cbd5e1; white-space: nowrap;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .dot.off { background: #64748b; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
     select.region-select {
       background: rgba(15,23,42,0.85); color: #f8fafc;
       border: 1px solid rgba(255,255,255,0.18); border-radius: 10px;
-      padding: 6px 8px; font-size: 12px; outline: none;
+      padding: 6px 6px; font-size: 12px; outline: none; max-width: 84px;
     }
+    .pill-btn {
+      height: 32px; padding: 0 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(15,23,42,0.85); color: #f8fafc;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .pill-btn.save-active { background: #f59e0b; color: #0f172a; border-color: #fbbf24; }
     .icon-btn-sm {
-      width: 34px; height: 34px; border-radius: 10px; border: none;
-      background: rgba(239,68,68,0.2); color: #fca5a5;
-      font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 10px; border: none;
+      background: rgba(239,68,68,0.22); color: #fca5a5;
+      font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
 
-    /* Status Pill */
+    /* Sub-bar: Status + Partner Info + Save */
+    .subbar {
+      position: relative; z-index: 11;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 2px 12px 6px;
+    }
     .status-bar {
-      position: relative; z-index: 11; align-self: flex-start;
-      margin-left: 14px; padding: 5px 12px; border-radius: 999px;
-      background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.12);
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(15,23,42,0.78); border: 1px solid rgba(255,255,255,0.12);
       font-size: 12px; color: #e2e8f0; backdrop-filter: blur(6px);
     }
+    .partner-pill {
+      display: none; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(99,102,241,0.28); border: 1px solid rgba(129,140,248,0.4);
+      font-size: 12px; color: #f8fafc; backdrop-filter: blur(6px);
+    }
+    .save-partner-btn {
+      display: none; padding: 4px 10px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .save-partner-btn.saved { background: #22c55e; color: #fff; }
 
     /* Chat Overlay */
     .chat-box {
-      position: absolute; left: 12px; right: 12px; bottom: 92px; z-index: 12;
+      position: absolute; left: 12px; right: 12px; bottom: 88px; z-index: 12;
       display: flex; flex-direction: column; gap: 8px; pointer-events: none;
     }
     .chat-box.hidden { display: none; }
     .messages {
-      max-height: 170px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+      max-height: 165px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
       padding-right: 4px; pointer-events: auto;
     }
     .msg {
       align-self: flex-start; max-width: 80%;
       padding: 7px 11px; border-radius: 14px; font-size: 13px; line-height: 1.35;
-      background: rgba(15,23,42,0.78); border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.1);
       backdrop-filter: blur(6px); word-break: break-word;
     }
-    .msg.me { align-self: flex-end; background: rgba(99,102,241,0.88); border-color: transparent; }
+    .msg.me { align-self: flex-end; background: rgba(99,102,241,0.9); border-color: transparent; }
     .chat-input-row { display: flex; gap: 8px; pointer-events: auto; }
     .chat-input-row input {
       flex: 1; padding: 10px 14px; border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(15,23,42,0.85); color: #fff; font-size: 14px; outline: none;
+      background: rgba(15,23,42,0.88); color: #fff; font-size: 14px; outline: none;
     }
     .chat-input-row button {
       padding: 0 16px; border-radius: 999px; border: none;
@@ -122,78 +147,153 @@
     .controls {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 15;
       display: flex; align-items: center; justify-content: space-around;
-      padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
-      background: linear-gradient(to top, rgba(11,15,25,0.95), rgba(11,15,25,0.4), transparent);
+      padding: 12px 10px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(11,15,25,0.96), rgba(11,15,25,0.45), transparent);
     }
     .ctrl-btn {
-      width: 48px; height: 48px; border-radius: 50%; border: none;
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14);
       background: rgba(30,41,59,0.9); color: #f8fafc;
-      font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .ctrl-btn.off { background: #dc2626; border-color: #ef4444; }
     .main-btn {
-      height: 50px; padding: 0 22px; border-radius: 999px; border: none;
+      height: 48px; padding: 0 20px; border-radius: 999px; border: none;
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
       box-shadow: 0 6px 18px rgba(34,197,94,0.35);
     }
     .main-btn.next { background: linear-gradient(135deg, #6366f1, #ec4899); box-shadow: 0 6px 18px rgba(99,102,241,0.4); }
     .stop-btn {
-      width: 48px; height: 48px; border-radius: 50%; border: none;
+      width: 46px; height: 46px; border-radius: 50%; border: none;
       background: #ef4444; color: #fff; font-size: 18px; cursor: pointer;
       display: none; align-items: center; justify-content: center;
     }
 
-    /* 18+ Safety Modal */
+    /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 50;
+      position: fixed; inset: 0; z-index: 60;
       background: rgba(2,6,23,0.92); backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.hidden { display: none; }
+    .modal-bg.high { z-index: 80; }
     .modal {
-      width: 100%; max-width: 360px; background: #111827;
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
-      padding: 22px; text-align: center;
+      width: 100%; max-width: 380px; max-height: 88dvh; overflow-y: auto;
+      background: #111827; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 20px; text-align: center;
     }
-    .modal h3 { font-size: 20px; margin-bottom: 10px; }
-    .modal p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 16px; }
-    .modal ul { text-align: left; font-size: 13px; color: #cbd5e1; margin: 0 0 18px 18px; line-height: 1.55; }
-    .modal button {
+    .modal h3 { font-size: 20px; margin-bottom: 8px; }
+    .modal p.sub { font-size: 13px; color: #94a3b8; line-height: 1.45; margin-bottom: 14px; }
+    .field-label {
+      display: block; text-align: left; font-size: 12px; color: #cbd5e1;
+      margin: 10px 0 6px; font-weight: 600;
+    }
+    .text-input {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #0f172a; color: #fff; font-size: 14px; outline: none;
+    }
+    .gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .gender-btn {
+      padding: 12px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.16);
+      background: #0f172a; color: #cbd5e1; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .gender-btn.active-male { background: rgba(59,130,246,0.22); border-color: #3b82f6; color: #93c5fd; }
+    .gender-btn.active-female { background: rgba(236,72,153,0.22); border-color: #ec4899; color: #f9a8d4; }
+    .rules-box {
+      text-align: left; font-size: 12px; color: #94a3b8; background: rgba(15,23,42,0.7);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+      padding: 10px 12px; margin: 10px 0 14px; line-height: 1.5;
+    }
+    .primary-btn {
       width: 100%; padding: 13px; border-radius: 12px; border: none;
       background: linear-gradient(135deg, #6366f1, #ec4899);
       color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
     }
+    .secondary-btn {
+      width: 100%; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);
+      background: #1e293b; color: #e2e8f0; font-weight: 600; font-size: 13px; cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Saved / Profile Modal internals */
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .close-x {
+      width: 30px; height: 30px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; cursor: pointer;
+    }
+    .id-card {
+      background: #0f172a; border: 1px solid rgba(99,102,241,0.35);
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+    }
+    .id-code { font-size: 16px; font-weight: 800; color: #a5b4fc; letter-spacing: 0.6px; }
+    .mini-btn {
+      padding: 6px 10px; border-radius: 9px; border: none;
+      background: #6366f1; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mini-btn.green { background: #16a34a; }
+    .mini-btn.red { background: #dc2626; }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .call-id-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .call-id-row input { flex: 1; text-transform: uppercase; }
+    .friends-list { display: flex; flex-direction: column; gap: 8px; text-align: left; max-height: 260px; overflow-y: auto; }
+    .friend-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #0f172a; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .friend-meta { min-width: 0; }
+    .friend-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .friend-id { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .friend-btns { display: flex; align-items: center; gap: 6px; }
+    .empty-msg { font-size: 13px; color: #64748b; padding: 16px 0; text-align: center; }
+
+    /* Incoming / Outgoing Call Buttons */
+    .call-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 99;
+      background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45); display: none;
+    }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast"></div>
+
   <div class="app">
     <video id="remoteVideo" autoplay playsinline></video>
 
     <div id="placeholder" class="placeholder">
       <div class="pulse-ring">🎥</div>
       <h2 id="placeholderTitle">GlobalMeet</h2>
-      <p id="placeholderDesc">Tap <strong>Start</strong> to connect with a random person live on video and chat.</p>
+      <p id="placeholderDesc">Tap <strong>Start</strong> to connect live with opposite gender.</p>
     </div>
 
     <div class="topbar">
       <div class="brand">
         <span class="brand-title">GlobalMeet</span>
-        <span class="online-pill"><span class="dot"></span><span id="onlineCount">1</span> online</span>
+        <span class="online-pill"><span class="dot"></span><span id="onlineCount">1</span></span>
       </div>
       <div class="top-actions">
+        <button id="savedBtn" class="pill-btn" title="Saved Contacts & Direct Call">👥 Saved</button>
+        <button id="profileBtn" class="pill-btn" title="Your Profile & Unique ID">👤 ID</button>
         <select id="regionSelect" class="region-select" title="Region">
-          <option value="Global">🌍 Global</option>
-          <option value="India">🇮🇳 India</option>
-          <option value="USA">🇺🇸 USA</option>
+          <option value="Global">🌍 All</option>
+          <option value="India">🇮🇳 IN</option>
+          <option value="USA">🇺🇸 US</option>
           <option value="UK">🇬🇧 UK</option>
         </select>
         <button id="reportBtn" class="icon-btn-sm" title="Report & Block" style="display:none;">🚩</button>
       </div>
     </div>
 
-    <div id="statusBar" class="status-bar">Ready</div>
+    <div class="subbar">
+      <div id="statusBar" class="status-bar">Ready</div>
+      <div id="partnerPill" class="partner-pill"></div>
+      <button id="savePartnerBtn" class="save-partner-btn">⭐ Save</button>
+    </div>
 
     <div class="local-wrap">
       <video id="localVideo" autoplay playsinline muted></video>
@@ -217,17 +317,81 @@
     </div>
   </div>
 
-  <!-- 18+ & Safety Consent Modal -->
-  <div id="safetyModal" class="modal-bg">
+  <!-- Login / Profile Modal -->
+  <div id="loginModal" class="modal-bg">
     <div class="modal">
       <h3>Welcome to GlobalMeet</h3>
-      <p>Before you start live video chatting, please agree to our safety guidelines:</p>
-      <ul>
-        <li>You must be <strong>18+ years old</strong> to use this app.</li>
-        <li>No nudity, harassment, hate speech, or illegal activity.</li>
-        <li>Use the <strong>🚩 Report</strong> button anytime to block abusive users.</li>
-      </ul>
-      <button id="agreeBtn">I am 18+ &amp; Agree</button>
+      <p class="sub">Apna naam aur gender chunein. Har user ko ek Unique ID milegi.</p>
+
+      <label class="field-label" for="nameInput">Aapka Naam</label>
+      <input id="nameInput" class="text-input" type="text" placeholder="Jaise: Rahul ya Priya" maxlength="20" />
+
+      <label class="field-label">Aapka Gender (♂️ ↔ ♀️ Auto Match)</label>
+      <div class="gender-row">
+        <button type="button" id="maleBtn" class="gender-btn">♂️ Man</button>
+        <button type="button" id="femaleBtn" class="gender-btn">♀️ Woman</button>
+      </div>
+
+      <div class="rules-box">
+        • <strong>Man ♂️</strong> sirf <strong>Woman ♀️</strong> se connect hoga aur <strong>Woman ♀️</strong> sirf <strong>Man ♂️</strong> se.<br/>
+        • Aapki age <strong>18+</strong> honi chahiye. Koi nudity ya abuse allowed nahi hai.
+      </div>
+
+      <button id="loginSubmitBtn" class="primary-btn">Login &amp; Continue</button>
+    </div>
+  </div>
+
+  <!-- Saved Contacts & Direct Call Modal -->
+  <div id="savedModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>👥 Saved &amp; Direct Call</h3>
+        <button class="close-x" id="closeSavedBtn">✕</button>
+      </div>
+
+      <div class="id-card">
+        <div>
+          <div style="font-size:11px;color:#94a3b8;">Aapki Unique ID (<span id="myProfileBadge">...</span>)</div>
+          <div id="myUniqueIdDisplay" class="id-code">Loading...</div>
+        </div>
+        <button id="copyIdBtn" class="mini-btn">Copy</button>
+      </div>
+
+      <label class="field-label">Unique ID se Direct Call Karein</label>
+      <div class="call-id-row">
+        <input id="directIdInput" class="text-input" type="text" placeholder="GM-123456" maxlength="12" />
+        <button id="callByIdBtn" class="mini-btn green">📞 Call</button>
+      </div>
+
+      <label class="field-label">Saved Friends (Baad me Call ke liye)</label>
+      <div id="friendsList" class="friends-list">
+        <div class="empty-msg">Abhi koi friend saved nahi hai. Call ke dauran ⭐ Save dabayein.</div>
+      </div>
+
+      <button id="editProfileFromSavedBtn" class="secondary-btn">⚙️ Profile / Gender Badlein</button>
+    </div>
+  </div>
+
+  <!-- Incoming Call Modal -->
+  <div id="incomingModal" class="modal-bg high hidden">
+    <div class="modal">
+      <div class="pulse-ring" style="margin:0 auto 14px;">📞</div>
+      <h3>Incoming Video Call</h3>
+      <p id="incomingCallerText" class="sub" style="color:#f8fafc;font-weight:700;font-size:15px;"></p>
+      <div class="call-actions">
+        <button id="rejectCallBtn" class="primary-btn" style="background:#ef4444;">Decline</button>
+        <button id="acceptCallBtn" class="primary-btn" style="background:#22c55e;">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outgoing Call Modal -->
+  <div id="outgoingModal" class="modal-bg high hidden">
+    <div class="modal">
+      <div class="pulse-ring" style="margin:0 auto 14px;">📲</div>
+      <h3>Calling...</h3>
+      <p id="outgoingTargetText" class="sub"></p>
+      <button id="cancelOutgoingBtn" class="primary-btn" style="background:#ef4444;">Cancel Call</button>
     </div>
   </div>
 
@@ -255,15 +419,21 @@
       ]
     };
 
+    // DOM Elements
+    const toastEl = document.getElementById("toast");
     const localVideo = document.getElementById("localVideo");
     const remoteVideo = document.getElementById("remoteVideo");
     const placeholder = document.getElementById("placeholder");
     const placeholderTitle = document.getElementById("placeholderTitle");
     const placeholderDesc = document.getElementById("placeholderDesc");
     const statusBar = document.getElementById("statusBar");
+    const partnerPill = document.getElementById("partnerPill");
+    const savePartnerBtn = document.getElementById("savePartnerBtn");
     const onlineCountEl = document.getElementById("onlineCount");
     const regionSelect = document.getElementById("regionSelect");
     const reportBtn = document.getElementById("reportBtn");
+    const savedBtn = document.getElementById("savedBtn");
+    const profileBtn = document.getElementById("profileBtn");
     const chatBox = document.getElementById("chatBox");
     const messagesEl = document.getElementById("messages");
     const chatInput = document.getElementById("chatInput");
@@ -274,24 +444,88 @@
     const chatToggleBtn = document.getElementById("chatToggleBtn");
     const stopBtn = document.getElementById("stopBtn");
     const startNextBtn = document.getElementById("startNextBtn");
-    const safetyModal = document.getElementById("safetyModal");
-    const agreeBtn = document.getElementById("agreeBtn");
 
+    // Login Modal Elements
+    const loginModal = document.getElementById("loginModal");
+    const nameInput = document.getElementById("nameInput");
+    const maleBtn = document.getElementById("maleBtn");
+    const femaleBtn = document.getElementById("femaleBtn");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+
+    // Saved Modal Elements
+    const savedModal = document.getElementById("savedModal");
+    const closeSavedBtn = document.getElementById("closeSavedBtn");
+    const myProfileBadge = document.getElementById("myProfileBadge");
+    const myUniqueIdDisplay = document.getElementById("myUniqueIdDisplay");
+    const copyIdBtn = document.getElementById("copyIdBtn");
+    const directIdInput = document.getElementById("directIdInput");
+    const callByIdBtn = document.getElementById("callByIdBtn");
+    const friendsListEl = document.getElementById("friendsList");
+    const editProfileFromSavedBtn = document.getElementById("editProfileFromSavedBtn");
+
+    // Incoming / Outgoing Modals
+    const incomingModal = document.getElementById("incomingModal");
+    const incomingCallerText = document.getElementById("incomingCallerText");
+    const acceptCallBtn = document.getElementById("acceptCallBtn");
+    const rejectCallBtn = document.getElementById("rejectCallBtn");
+    const outgoingModal = document.getElementById("outgoingModal");
+    const outgoingTargetText = document.getElementById("outgoingTargetText");
+    const cancelOutgoingBtn = document.getElementById("cancelOutgoingBtn");
+
+    // State
     let myUid = null;
+    let myProfile = null; // { name, gender, gmId }
+    let selectedGender = "";
     let localStream = null;
     let pc = null;
+    let videoSender = null;
+    let audioSender = null;
     let currentRoomId = null;
-    let currentPartnerUid = null;
+    let currentPartner = null; // { uid, name, gmId, gender }
     let activeListeners = [];
     let pendingCandidates = [];
     let facingMode = "user";
     let micEnabled = true;
     let camEnabled = true;
     let isSearching = false;
+    let searchTimer = null;
+    let savedFriends = {};
+    let onlineUsers = {};
+    let incomingCallData = null;
+    let outgoingCallTargetUid = null;
+    let outgoingCallRef = null;
+    let outgoingCallCb = null;
     const blockedUids = new Set(JSON.parse(localStorage.getItem("gm_blocked") || "[]"));
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = "block";
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => { toastEl.style.display = "none"; }, 2600);
+    }
 
     function setStatus(text) {
       statusBar.textContent = text;
+    }
+
+    function genderIcon(g) {
+      return g === "female" ? "♀️" : "♂️";
+    }
+
+    function selectGenderUI(g) {
+      selectedGender = g;
+      maleBtn.className = "gender-btn" + (g === "male" ? " active-male" : "");
+      femaleBtn.className = "gender-btn" + (g === "female" ? " active-female" : "");
+    }
+
+    maleBtn.addEventListener("click", () => selectGenderUI("male"));
+    femaleBtn.addEventListener("click", () => selectGenderUI("female"));
+
+    // Pre-fill saved profile in login modal if exists
+    const cachedProfile = JSON.parse(localStorage.getItem("gm_profile") || "null");
+    if (cachedProfile) {
+      nameInput.value = cachedProfile.name || "";
+      if (cachedProfile.gender) selectGenderUI(cachedProfile.gender);
     }
 
     function addListener(ref, event, cb) {
@@ -304,6 +538,21 @@
       activeListeners = [];
     }
 
+    function generateGmId() {
+      const num = Math.floor(100000 + Math.random() * 900000);
+      return "GM-" + num;
+    }
+
+    async function ensureUniqueGmId(uid, existingGmId) {
+      if (existingGmId) return existingGmId;
+      for (let i = 0; i < 6; i++) {
+        const candidate = generateGmId();
+        const snap = await db.ref("gmIds/" + candidate).once("value");
+        if (!snap.exists()) return candidate;
+      }
+      return "GM-" + uid.slice(0, 6).toUpperCase();
+    }
+
     async function initMedia() {
       try {
         if (localStream) {
@@ -311,7 +560,7 @@
         }
         localStream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode },
-          audio: true
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
         });
         localVideo.srcObject = localStream;
         localVideo.style.transform = facingMode === "user" ? "scaleX(-1)" : "none";
@@ -325,24 +574,179 @@
       }
     }
 
-    async function initAuth() {
+    async function initAuthAndProfile(name, gender) {
       try {
-        const cred = await auth.signInAnonymously();
-        myUid = cred.user.uid;
+        if (!auth.currentUser) {
+          await auth.signInAnonymously();
+        }
+        myUid = auth.currentUser.uid;
+
+        const userRef = db.ref("users/" + myUid);
+        const existingSnap = await userRef.once("value");
+        const existingData = existingSnap.val() || {};
+
+        const gmId = await ensureUniqueGmId(myUid, existingData.gmId || (cachedProfile && cachedProfile.gmId));
+        myProfile = { name, gender, gmId };
+
+        await userRef.update({ name, gender, gmId, updatedAt: Date.now() });
+        await db.ref("gmIds/" + gmId).set({ uid: myUid, name, gender });
+        localStorage.setItem("gm_profile", JSON.stringify(myProfile));
+
+        // Presence
         const presRef = db.ref("online/" + myUid);
         presRef.set(true);
         presRef.onDisconnect().remove();
+
+        // Listen online users
+        db.ref("online").off();
         db.ref("online").on("value", snap => {
+          onlineUsers = snap.val() || {};
           onlineCountEl.textContent = snap.numChildren() || 1;
+          renderFriendsList();
         });
-        setStatus("Connected • Ready");
+
+        // Listen saved friends
+        db.ref(`users/${myUid}/friends`).off();
+        db.ref(`users/${myUid}/friends`).on("value", snap => {
+          savedFriends = snap.val() || {};
+          renderFriendsList();
+          updateSaveButtonUI();
+        });
+
+        // Listen incoming direct calls
+        db.ref("directCalls/" + myUid).off();
+        db.ref("directCalls/" + myUid).on("value", snap => {
+          const call = snap.val();
+          if (!call || call.status !== "ringing") {
+            incomingCallData = null;
+            incomingModal.classList.add("hidden");
+            return;
+          }
+          if (blockedUids.has(call.fromUid)) {
+            db.ref("directCalls/" + myUid).remove();
+            return;
+          }
+          incomingCallData = call;
+          incomingCallerText.textContent = `${genderIcon(call.fromGender)} ${call.fromName} (${call.fromGmId})`;
+          incomingModal.classList.remove("hidden");
+        });
+
+        myUniqueIdDisplay.textContent = gmId;
+        myProfileBadge.textContent = `${genderIcon(gender)} ${name}`;
+        profileBtn.textContent = `👤 ${gmId}`;
+        const targetLabel = gender === "male" ? "Woman ♀️" : "Man ♂️";
+        placeholderDesc.innerHTML = `Tap <strong>Start</strong> to connect with <strong>${targetLabel}</strong> live.`;
+        setStatus(`Ready • ${genderIcon(gender)} ${name}`);
+        return true;
       } catch (e) {
-        setStatus("Firebase Auth error: " + e.message);
+        setStatus("Firebase error: " + e.message);
+        alert("Login error: " + e.message);
+        return false;
       }
+    }
+
+    function updateSaveButtonUI() {
+      if (!currentPartner) {
+        savePartnerBtn.style.display = "none";
+        return;
+      }
+      savePartnerBtn.style.display = "inline-block";
+      if (savedFriends[currentPartner.uid]) {
+        savePartnerBtn.textContent = "✓ Saved";
+        savePartnerBtn.classList.add("saved");
+      } else {
+        savePartnerBtn.textContent = "⭐ Save";
+        savePartnerBtn.classList.remove("saved");
+      }
+    }
+
+    function showPartnerHeader(partner) {
+      if (!partner) {
+        partnerPill.style.display = "none";
+        savePartnerBtn.style.display = "none";
+        return;
+      }
+      partnerPill.textContent = `${genderIcon(partner.gender)} ${partner.name || "User"} (${partner.gmId || "ID"})`;
+      partnerPill.style.display = "inline-flex";
+      updateSaveButtonUI();
+    }
+
+    function renderFriendsList() {
+      const uids = Object.keys(savedFriends);
+      if (!uids.length) {
+        friendsListEl.innerHTML = '<div class="empty-msg">Abhi koi friend saved nahi hai. Call ke dauran ⭐ Save dabayein.</div>';
+        return;
+      }
+      friendsListEl.innerHTML = "";
+      uids.forEach(uid => {
+        const f = savedFriends[uid];
+        const isOnline = !!onlineUsers[uid];
+        const item = document.createElement("div");
+        item.className = "friend-item";
+
+        const meta = document.createElement("div");
+        meta.className = "friend-meta";
+
+        const nameRow = document.createElement("div");
+        nameRow.className = "friend-name";
+        const dot = document.createElement("span");
+        dot.className = "dot" + (isOnline ? "" : " off");
+        const nameText = document.createElement("span");
+        nameText.textContent = `${genderIcon(f.gender)} ${f.name}`;
+        nameRow.appendChild(dot);
+        nameRow.appendChild(nameText);
+
+        const idRow = document.createElement("div");
+        idRow.className = "friend-id";
+        idRow.textContent = `${f.gmId} • ${isOnline ? "Online" : "Offline"}`;
+
+        meta.appendChild(nameRow);
+        meta.appendChild(idRow);
+
+        const btns = document.createElement("div");
+        btns.className = "friend-btns";
+
+        const callBtn = document.createElement("button");
+        callBtn.className = "mini-btn green";
+        callBtn.textContent = "📞 Call";
+        callBtn.disabled = !isOnline;
+        callBtn.addEventListener("click", () => startDirectCall(uid, f));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "mini-btn red";
+        delBtn.textContent = "✕";
+        delBtn.title = "Remove";
+        delBtn.addEventListener("click", () => {
+          db.ref(`users/${myUid}/friends/${uid}`).remove();
+          showToast("Contact removed");
+        });
+
+        btns.appendChild(callBtn);
+        btns.appendChild(delBtn);
+
+        item.appendChild(meta);
+        item.appendChild(btns);
+        friendsListEl.appendChild(item);
+      });
+    }
+
+    function cancelOutgoingCall() {
+      if (outgoingCallRef && outgoingCallCb) {
+        outgoingCallRef.off("value", outgoingCallCb);
+      }
+      if (outgoingCallTargetUid) {
+        db.ref("directCalls/" + outgoingCallTargetUid).remove().catch(() => {});
+      }
+      outgoingCallTargetUid = null;
+      outgoingCallRef = null;
+      outgoingCallCb = null;
+      outgoingModal.classList.add("hidden");
     }
 
     async function cleanupCall(notifyPartner = true) {
       isSearching = false;
+      clearInterval(searchTimer);
+      searchTimer = null;
       clearListeners();
       pendingCandidates = [];
 
@@ -355,7 +759,9 @@
         db.ref(`rooms/${currentRoomId}/ended`).set(true).catch(() => {});
       }
       currentRoomId = null;
-      currentPartnerUid = null;
+      currentPartner = null;
+      videoSender = null;
+      audioSender = null;
 
       if (pc) {
         pc.ontrack = null;
@@ -368,6 +774,7 @@
       remoteVideo.srcObject = null;
       placeholder.classList.remove("hidden");
       reportBtn.style.display = "none";
+      showPartnerHeader(null);
       chatBox.classList.add("hidden");
       messagesEl.innerHTML = "";
     }
@@ -375,12 +782,20 @@
     function setupPeerConnection(roomId, role) {
       pc = new RTCPeerConnection(rtcConfig);
       pendingCandidates = [];
+      videoSender = null;
+      audioSender = null;
 
-      localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+      localStream.getTracks().forEach(track => {
+        const sender = pc.addTrack(track, localStream);
+        if (track.kind === "video") videoSender = sender;
+        if (track.kind === "audio") audioSender = sender;
+      });
 
       pc.ontrack = (event) => {
         if (event.streams && event.streams[0]) {
           remoteVideo.srcObject = event.streams[0];
+          remoteVideo.muted = false;
+          remoteVideo.play().catch(() => {});
           placeholder.classList.add("hidden");
         }
       };
@@ -400,7 +815,11 @@
           setStatus("Live Connected");
           placeholder.classList.add("hidden");
           reportBtn.style.display = "flex";
+          showPartnerHeader(currentPartner);
           chatBox.classList.remove("hidden");
+          stopBtn.style.display = "flex";
+          startNextBtn.textContent = "Next";
+          startNextBtn.classList.add("next");
         } else if (pc.connectionState === "disconnected" || pc.connectionState === "failed") {
           setStatus("Partner left • Tap Next");
           placeholderTitle.textContent = "Partner Disconnected";
@@ -451,10 +870,11 @@
       }
     }
 
-    async function startCaller(roomId, partnerUid) {
+    async function startCaller(roomId, partnerInfo) {
       currentRoomId = roomId;
-      currentPartnerUid = partnerUid;
+      currentPartner = partnerInfo;
       setStatus("Connecting...");
+      showPartnerHeader(partnerInfo);
       setupPeerConnection(roomId, "caller");
 
       const offer = await pc.createOffer();
@@ -470,10 +890,11 @@
       });
     }
 
-    async function startCallee(roomId, partnerUid) {
+    async function startCallee(roomId, partnerInfo) {
       currentRoomId = roomId;
-      currentPartnerUid = partnerUid;
+      currentPartner = partnerInfo;
       setStatus("Connecting...");
+      showPartnerHeader(partnerInfo);
       setupPeerConnection(roomId, "callee");
 
       addListener(db.ref(`rooms/${roomId}/offer`), "value", async (snap) => {
@@ -488,30 +909,19 @@
       });
     }
 
-    async function findMatch() {
-      if (!myUid) await initAuth();
-      if (!localStream) {
-        const ok = await initMedia();
-        if (!ok) return;
-      }
-
-      await cleanupCall(true);
-      isSearching = true;
-      stopBtn.style.display = "flex";
-      startNextBtn.textContent = "Next";
-      startNextBtn.classList.add("next");
-      placeholderTitle.textContent = "Searching...";
-      placeholderDesc.textContent = "Finding someone online for you...";
-      setStatus("Searching for partner...");
-
+    async function tryClaimOppositeFromQueue() {
+      if (!isSearching || !myProfile) return false;
       const region = regionSelect.value;
+      const targetGender = myProfile.gender === "male" ? "female" : "male";
+
       const snap = await db.ref("queue").once("value");
       const queue = snap.val() || {};
 
-      let matchedCandidate = null;
       for (const uid of Object.keys(queue)) {
         const entry = queue[uid];
         if (!entry || uid === myUid || entry.claimedBy || blockedUids.has(uid)) continue;
+        // Strict Man <-> Woman matching
+        if (entry.gender !== targetGender) continue;
         if (region !== "Global" && entry.region !== "Global" && entry.region !== region) continue;
 
         const res = await db.ref("queue/" + uid).transaction(curr => {
@@ -521,61 +931,204 @@
         });
 
         if (res.committed && res.snapshot.val() && res.snapshot.val().claimedBy === myUid) {
-          matchedCandidate = uid;
-          break;
+          if (!isSearching) {
+            db.ref("queue/" + uid).remove().catch(() => {});
+            return false;
+          }
+          isSearching = false;
+          clearInterval(searchTimer);
+          searchTimer = null;
+
+          const roomId = db.ref("rooms").push().key;
+          await db.ref("queue/" + myUid).remove().catch(() => {});
+          await db.ref("queue/" + uid).remove().catch(() => {});
+          await db.ref("rooms/" + roomId).set({
+            caller: myUid,
+            callee: uid,
+            createdAt: Date.now()
+          });
+          await db.ref("matches/" + uid).set({
+            roomId,
+            peerUid: myUid,
+            peerName: myProfile.name,
+            peerGmId: myProfile.gmId,
+            peerGender: myProfile.gender
+          });
+          await startCaller(roomId, {
+            uid,
+            name: entry.name || "User",
+            gmId: entry.gmId || "ID",
+            gender: entry.gender
+          });
+          return true;
         }
       }
-
-      if (!isSearching) return;
-
-      if (matchedCandidate) {
-        const roomId = db.ref("rooms").push().key;
-        await db.ref("queue/" + matchedCandidate).remove();
-        await db.ref("rooms/" + roomId).set({
-          caller: myUid,
-          callee: matchedCandidate,
-          createdAt: Date.now()
-        });
-        await db.ref("matches/" + matchedCandidate).set({ roomId, peerUid: myUid });
-        isSearching = false;
-        await startCaller(roomId, matchedCandidate);
-      } else {
-        const myQueueRef = db.ref("queue/" + myUid);
-        await myQueueRef.set({ uid: myUid, region, claimedBy: null, ts: Date.now() });
-        myQueueRef.onDisconnect().remove();
-
-        const myMatchRef = db.ref("matches/" + myUid);
-        myMatchRef.onDisconnect().remove();
-        addListener(myMatchRef, "value", async (s) => {
-          const match = s.val();
-          if (match && match.roomId && isSearching) {
-            isSearching = false;
-            myMatchRef.remove();
-            myQueueRef.remove();
-            await startCallee(match.roomId, match.peerUid);
-          }
-        });
-      }
+      return false;
     }
 
-    // Button Handlers
-    agreeBtn.addEventListener("click", async () => {
-      safetyModal.classList.add("hidden");
-      await initMedia();
-      await initAuth();
+    async function findMatch() {
+      if (!myProfile) {
+        loginModal.classList.remove("hidden");
+        return;
+      }
+      if (!localStream) {
+        const ok = await initMedia();
+        if (!ok) return;
+      }
+
+      cancelOutgoingCall();
+      await cleanupCall(true);
+      isSearching = true;
+      stopBtn.style.display = "flex";
+      startNextBtn.textContent = "Next";
+      startNextBtn.classList.add("next");
+
+      const targetLabel = myProfile.gender === "male" ? "Woman ♀️" : "Man ♂️";
+      placeholderTitle.textContent = `Searching ${targetLabel}...`;
+      placeholderDesc.textContent = `Finding an online ${targetLabel} for you...`;
+      setStatus(`Searching ${targetLabel}...`);
+
+      const matchedNow = await tryClaimOppositeFromQueue();
+      if (matchedNow || !isSearching) return;
+
+      // Put self in queue
+      const region = regionSelect.value;
+      const myQueueRef = db.ref("queue/" + myUid);
+      await myQueueRef.set({
+        uid: myUid,
+        name: myProfile.name,
+        gmId: myProfile.gmId,
+        gender: myProfile.gender,
+        region,
+        claimedBy: null,
+        ts: Date.now()
+      });
+      myQueueRef.onDisconnect().remove();
+
+      const myMatchRef = db.ref("matches/" + myUid);
+      myMatchRef.onDisconnect().remove();
+      addListener(myMatchRef, "value", async (s) => {
+        const match = s.val();
+        if (match && match.roomId && isSearching) {
+          isSearching = false;
+          clearInterval(searchTimer);
+          searchTimer = null;
+          myMatchRef.remove();
+          myQueueRef.remove();
+          await startCallee(match.roomId, {
+            uid: match.peerUid,
+            name: match.peerName || "User",
+            gmId: match.peerGmId || "ID",
+            gender: match.peerGender || (myProfile.gender === "male" ? "female" : "male")
+          });
+        }
+      });
+
+      // Retry scan every 2.5s so simultaneous starters never get stuck
+      searchTimer = setInterval(() => {
+        if (isSearching) tryClaimOppositeFromQueue();
+      }, 2500);
+    }
+
+    async function startDirectCall(targetUid, targetInfo) {
+      if (!myProfile) return;
+      if (targetUid === myUid) {
+        showToast("Apne aap ko call nahi kar sakte");
+        return;
+      }
+      if (!onlineUsers[targetUid]) {
+        showToast("Yeh user abhi offline hai");
+        return;
+      }
+      if (!localStream) {
+        const ok = await initMedia();
+        if (!ok) return;
+      }
+
+      savedModal.classList.add("hidden");
+      await cleanupCall(true);
+
+      const roomId = db.ref("rooms").push().key;
+      await db.ref("rooms/" + roomId).set({
+        caller: myUid,
+        callee: targetUid,
+        direct: true,
+        createdAt: Date.now()
+      });
+
+      outgoingCallTargetUid = targetUid;
+      outgoingTargetText.textContent = `${genderIcon(targetInfo.gender)} ${targetInfo.name} (${targetInfo.gmId})`;
+      outgoingModal.classList.remove("hidden");
+
+      outgoingCallRef = db.ref("directCalls/" + targetUid);
+      await outgoingCallRef.set({
+        roomId,
+        fromUid: myUid,
+        fromName: myProfile.name,
+        fromGmId: myProfile.gmId,
+        fromGender: myProfile.gender,
+        status: "ringing",
+        ts: Date.now()
+      });
+      outgoingCallRef.onDisconnect().remove();
+
+      outgoingCallCb = async (snap) => {
+        const val = snap.val();
+        if (!val) return;
+        if (val.status === "accepted" && val.roomId === roomId) {
+          outgoingCallRef.off("value", outgoingCallCb);
+          outgoingCallRef.remove().catch(() => {});
+          outgoingCallTargetUid = null;
+          outgoingModal.classList.add("hidden");
+          await startCaller(roomId, {
+            uid: targetUid,
+            name: targetInfo.name,
+            gmId: targetInfo.gmId,
+            gender: targetInfo.gender
+          });
+        } else if (val.status === "rejected") {
+          cancelOutgoingCall();
+          showToast("Call declined");
+        }
+      };
+      outgoingCallRef.on("value", outgoingCallCb);
+    }
+
+    // --- Event Listeners ---
+
+    loginSubmitBtn.addEventListener("click", async () => {
+      const name = nameInput.value.trim();
+      if (name.length < 2) {
+        showToast("Apna naam likhein (kam se kam 2 letters)");
+        return;
+      }
+      if (!selectedGender) {
+        showToast("Man ♂️ ya Woman ♀️ select karein");
+        return;
+      }
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = "Logging in...";
+      const mediaOk = localStream ? true : await initMedia();
+      const authOk = await initAuthAndProfile(name, selectedGender);
+      loginSubmitBtn.disabled = false;
+      loginSubmitBtn.textContent = "Login & Continue";
+      if (authOk && mediaOk) {
+        loginModal.classList.add("hidden");
+        showToast(`Welcome ${name}! ID: ${myProfile.gmId}`);
+      }
     });
 
-    startNextBtn.addEventListener("click", () => {
-      findMatch();
-    });
+    startNextBtn.addEventListener("click", () => findMatch());
 
     stopBtn.addEventListener("click", async () => {
+      cancelOutgoingCall();
       await cleanupCall(true);
       stopBtn.style.display = "none";
       startNextBtn.textContent = "Start";
       startNextBtn.classList.remove("next");
       placeholderTitle.textContent = "GlobalMeet";
-      placeholderDesc.textContent = "Tap Start to connect with a random person live.";
+      const targetLabel = myProfile && myProfile.gender === "male" ? "Woman ♀️" : "Man ♂️";
+      placeholderDesc.innerHTML = `Tap <strong>Start</strong> to connect with <strong>${targetLabel}</strong> live.`;
       setStatus("Stopped");
     });
 
@@ -593,13 +1146,54 @@
       camBtn.textContent = camEnabled ? "📷" : "🚫";
     });
 
+    // FIXED FLIP CAMERA: Sirf video track replace hoga, mic audio bilkul band nahi hoga!
     flipBtn.addEventListener("click", async () => {
-      facingMode = facingMode === "user" ? "environment" : "user";
-      const ok = await initMedia();
-      if (ok && pc) {
-        const newTrack = localStream.getVideoTracks()[0];
-        const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
-        if (sender && newTrack) sender.replaceTrack(newTrack);
+      if (!localStream) return;
+      const nextFacing = facingMode === "user" ? "environment" : "user";
+      flipBtn.disabled = true;
+      try {
+        // Pehle sirf purana VIDEO track stop karo (AUDIO track ko bilkul touch mat karo)
+        localStream.getVideoTracks().forEach(t => {
+          t.stop();
+          localStream.removeTrack(t);
+        });
+
+        const newVideoStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: nextFacing },
+          audio: false
+        });
+        const newVideoTrack = newVideoStream.getVideoTracks()[0];
+        if (!newVideoTrack) throw new Error("No video track");
+
+        facingMode = nextFacing;
+        newVideoTrack.enabled = camEnabled;
+        localStream.addTrack(newVideoTrack);
+        localVideo.srcObject = localStream;
+        localVideo.style.transform = facingMode === "user" ? "scaleX(-1)" : "none";
+
+        if (pc && videoSender) {
+          await videoSender.replaceTrack(newVideoTrack);
+        }
+        // Make sure audio stays active
+        localStream.getAudioTracks().forEach(t => (t.enabled = micEnabled));
+      } catch (err) {
+        showToast("Camera flip nahi ho paya");
+        // Restore previous camera without touching audio
+        try {
+          const fallbackStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode },
+            audio: false
+          });
+          const fallbackTrack = fallbackStream.getVideoTracks()[0];
+          if (fallbackTrack) {
+            fallbackTrack.enabled = camEnabled;
+            localStream.addTrack(fallbackTrack);
+            localVideo.srcObject = localStream;
+            if (pc && videoSender) await videoSender.replaceTrack(fallbackTrack);
+          }
+        } catch (e2) {}
+      } finally {
+        flipBtn.disabled = false;
       }
     });
 
@@ -624,14 +1218,115 @@
       if (e.key === "Enter") sendMessage();
     });
 
+    // Save current partner for future direct calling
+    savePartnerBtn.addEventListener("click", async () => {
+      if (!currentPartner || !myUid) return;
+      if (savedFriends[currentPartner.uid]) {
+        showToast("Already saved!");
+        return;
+      }
+      await db.ref(`users/${myUid}/friends/${currentPartner.uid}`).set({
+        uid: currentPartner.uid,
+        name: currentPartner.name || "User",
+        gmId: currentPartner.gmId || "ID",
+        gender: currentPartner.gender || "male",
+        savedAt: Date.now()
+      });
+      showToast(`${currentPartner.name} saved!`);
+    });
+
+    // Saved & Profile Modal Buttons
+    savedBtn.addEventListener("click", () => {
+      if (!myProfile) { loginModal.classList.remove("hidden"); return; }
+      renderFriendsList();
+      savedModal.classList.remove("hidden");
+    });
+
+    profileBtn.addEventListener("click", () => {
+      if (!myProfile) { loginModal.classList.remove("hidden"); return; }
+      renderFriendsList();
+      savedModal.classList.remove("hidden");
+    });
+
+    closeSavedBtn.addEventListener("click", () => savedModal.classList.add("hidden"));
+
+    editProfileFromSavedBtn.addEventListener("click", () => {
+      savedModal.classList.add("hidden");
+      if (myProfile) {
+        nameInput.value = myProfile.name;
+        selectGenderUI(myProfile.gender);
+      }
+      loginModal.classList.remove("hidden");
+    });
+
+    copyIdBtn.addEventListener("click", async () => {
+      if (!myProfile) return;
+      try {
+        await navigator.clipboard.writeText(myProfile.gmId);
+        showToast("Unique ID copied: " + myProfile.gmId);
+      } catch (e) {
+        showToast("Aapki ID: " + myProfile.gmId);
+      }
+    });
+
+    callByIdBtn.addEventListener("click", async () => {
+      const rawId = directIdInput.value.trim().toUpperCase();
+      if (!rawId) {
+        showToast("Unique ID likhein (jaise GM-123456)");
+        return;
+      }
+      const formattedId = rawId.startsWith("GM-") ? rawId : "GM-" + rawId;
+      const snap = await db.ref("gmIds/" + formattedId).once("value");
+      if (!snap.exists()) {
+        showToast("Yeh ID nahi mili");
+        return;
+      }
+      const target = snap.val();
+      await startDirectCall(target.uid, {
+        uid: target.uid,
+        name: target.name,
+        gmId: formattedId,
+        gender: target.gender
+      });
+    });
+
+    // Incoming Call Handlers
+    acceptCallBtn.addEventListener("click", async () => {
+      if (!incomingCallData) return;
+      const call = incomingCallData;
+      incomingModal.classList.add("hidden");
+      if (!localStream) {
+        const ok = await initMedia();
+        if (!ok) return;
+      }
+      await cleanupCall(true);
+      await db.ref(`directCalls/${myUid}/status`).set("accepted");
+      await startCallee(call.roomId, {
+        uid: call.fromUid,
+        name: call.fromName,
+        gmId: call.fromGmId,
+        gender: call.fromGender
+      });
+    });
+
+    rejectCallBtn.addEventListener("click", async () => {
+      incomingModal.classList.add("hidden");
+      if (myUid) {
+        await db.ref(`directCalls/${myUid}/status`).set("rejected");
+        setTimeout(() => db.ref(`directCalls/${myUid}`).remove(), 1000);
+      }
+    });
+
+    cancelOutgoingBtn.addEventListener("click", () => cancelOutgoingCall());
+
     reportBtn.addEventListener("click", async () => {
-      if (!currentPartnerUid) return;
+      if (!currentPartner) return;
       if (confirm("Report and block this user?")) {
-        blockedUids.add(currentPartnerUid);
+        blockedUids.add(currentPartner.uid);
         localStorage.setItem("gm_blocked", JSON.stringify([...blockedUids]));
         await db.ref("reports").push({
           reporter: myUid,
-          reported: currentPartnerUid,
+          reported: currentPartner.uid,
           roomId: currentRoomId,
           ts: Date.now()
         });
