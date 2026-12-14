@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>GlobalMeet - Random Video Chat</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #0b0f19; color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .app { position: relative; width: 100%; height: 100dvh; display: flex; flex-direction: column; }
+
+    /* Remote Video Fullscreen */
+    #remoteVideo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; background: #0f172a; z-index: 1;
+    }
+    .placeholder {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b0f19 75%);
+    }
+    .placeholder.hidden { display: none; }
+    .pulse-ring {
+      width: 84px; height: 84px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; margin-bottom: 18px;
+      box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55); }
+      70% { box-shadow: 0 0 0 22px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+    .placeholder h2 { font-size: 22px; margin-bottom: 8px; }
+    .placeholder p { font-size: 14px; color: #94a3b8; max-width: 290px; line-height: 1.45; }
+
+    /* Local PiP Video */
+    .local-wrap {
+      position: absolute; top: 68px; right: 14px; z-index: 10;
+      width: 108px; height: 152px; border-radius: 16px; overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.28);
+      background: #1e293b; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    #localVideo { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+    /* Top Bar */
+    .topbar {
+      position: relative; z-index: 12;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px;
+      background: linear-gradient(to bottom, rgba(11,15,25,0.85), transparent);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-weight: 800; font-size: 18px; letter-spacing: 0.2px; }
+    .online-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; background: rgba(15,23,42,0.75);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 4px 9px; border-radius: 999px; color: #cbd5e1;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    select.region-select {
+      background: rgba(15,23,42,0.85); color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 10px;
+      padding: 6px 8px; font-size: 12px; outline: none;
+    }
+    .icon-btn-sm {
+      width: 34px; height: 34px; border-radius: 10px; border: none;
+      background: rgba(239,68,68,0.2); color: #fca5a5;
+      font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Status Pill */
+    .status-bar {
+      position: relative; z-index: 11; align-self: flex-start;
+      margin-left: 14px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px; color: #e2e8f0; backdrop-filter: blur(6px);
+    }
+
+    /* Chat Overlay */
+    .chat-box {
+      position: absolute; left: 12px; right: 12px; bottom: 92px; z-index: 12;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .chat-box.hidden { display: none; }
+    .messages {
+      max-height: 170px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+      padding-right: 4px; pointer-events: auto;
+    }
+    .msg {
+      align-self: flex-start; max-width: 80%;
+      padding: 7px 11px; border-radius: 14px; font-size: 13px; line-height: 1.35;
+      background: rgba(15,23,42,0.78); border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(6px); word-break: break-word;
+    }
+    .msg.me { align-self: flex-end; background: rgba(99,102,241,0.88); border-color: transparent; }
+    .chat-input-row { display: flex; gap: 8px; pointer-events: auto; }
+    .chat-input-row input {
+      flex: 1; padding: 10px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15,23,42,0.85); color: #fff; font-size: 14px; outline: none;
+    }
+    .chat-input-row button {
+      padding: 0 16px; border-radius: 999px; border: none;
+      background: #6366f1; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+
+    /* Bottom Controls */
+    .controls {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 15;
+      display: flex; align-items: center; justify-content: space-around;
+      padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(11,15,25,0.95), rgba(11,15,25,0.4), transparent);
+    }
+    .ctrl-btn {
+      width: 48px; height: 48px; border-radius: 50%; border: none;
+      background: rgba(30,41,59,0.9); color: #f8fafc;
+      font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .ctrl-btn.off { background: #dc2626; border-color: #ef4444; }
+    .main-btn {
+      height: 50px; padding: 0 22px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(34,197,94,0.35);
+    }
+    .main-btn.next { background: linear-gradient(135deg, #6366f1, #ec4899); box-shadow: 0 6px 18px rgba(99,102,241,0.4); }
+    .stop-btn {
+      width: 48px; height: 48px; border-radius: 50%; border: none;
+      background: #ef4444; color: #fff; font-size: 18px; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+    }
+
+    /* 18+ Safety Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(2,6,23,0.92); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.hidden { display: none; }
+    .modal {
+      width: 100%; max-width: 360px; background: #111827;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 20px;
+      padding: 22px; text-align: center;
+    }
+    .modal h3 { font-size: 20px; margin-bottom: 10px; }
+    .modal p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 16px; }
+    .modal ul { text-align: left; font-size: 13px; color: #cbd5e1; margin: 0 0 18px 18px; line-height: 1.55; }
+    .modal button {
+      width: 100%; padding: 13px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <video id="remoteVideo" autoplay playsinline></video>
+
+    <div id="placeholder" class="placeholder">
+      <div class="pulse-ring">🎥</div>
+      <h2 id="placeholderTitle">GlobalMeet</h2>
+      <p id="placeholderDesc">Tap <strong>Start</strong> to connect with a random person live on video and chat.</p>
+    </div>
+
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-title">GlobalMeet</span>
+        <span class="online-pill"><span class="dot"></span><span id="onlineCount">1</span> online</span>
+      </div>
+      <div class="top-actions">
+        <select id="regionSelect" class="region-select" title="Region">
+          <option value="Global">🌍 Global</option>
+          <option value="India">🇮🇳 India</option>
+          <option value="USA">🇺🇸 USA</option>
+          <option value="UK">🇬🇧 UK</option>
+        </select>
+        <button id="reportBtn" class="icon-btn-sm" title="Report & Block" style="display:none;">🚩</button>
+      </div>
+    </div>
+
+    <div id="statusBar" class="status-bar">Ready</div>
+
+    <div class="local-wrap">
+      <video id="localVideo" autoplay playsinline muted></video>
+    </div>
+
+    <div id="chatBox" class="chat-box hidden">
+      <div id="messages" class="messages"></div>
+      <div class="chat-input-row">
+        <input id="chatInput" type="text" placeholder="Say hi..." maxlength="300" />
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="micBtn" class="ctrl-btn" title="Mute/Unmute">🎙️</button>
+      <button id="camBtn" class="ctrl-btn" title="Camera On/Off">📷</button>
+      <button id="flipBtn" class="ctrl-btn" title="Flip Camera">🔄</button>
+      <button id="chatToggleBtn" class="ctrl-btn" title="Toggle Chat">💬</button>
+      <button id="stopBtn" class="stop-btn" title="Stop Call">✖</button>
+      <button id="startNextBtn" class="main-btn">Start</button>
+    </div>
+  </div>
+
+  <!-- 18+ & Safety Consent Modal -->
+  <div id="safetyModal" class="modal-bg">
+    <div class="modal">
+      <h3>Welcome to GlobalMeet</h3>
+      <p>Before you start live video chatting, please agree to our safety guidelines:</p>
+      <ul>
+        <li>You must be <strong>18+ years old</strong> to use this app.</li>
+        <li>No nudity, harassment, hate speech, or illegal activity.</li>
+        <li>Use the <strong>🚩 Report</strong> button anytime to block abusive users.</li>
+      </ul>
+      <button id="agreeBtn">I am 18+ &amp; Agree</button>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDVDKRsrwHLfq77IrrhygcFv6dv701Cotw",
+      authDomain: "chat-d3e75.firebaseapp.com",
+      databaseURL: "https://chat-d3e75-default-rtdb.firebaseio.com",
+      projectId: "chat-d3e75",
+      storageBucket: "chat-d3e75.firebasestorage.app",
+      messagingSenderId: "1041576241033",
+      appId: "1:1041576241033:web:28ef21de2b94b93b45e358",
+      measurementId: "G-LMTDNLD81H"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    const rtcConfig = {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" },
+        { urls: "stun:stun2.l.google.com:19302" }
+      ]
+    };
+
+    const localVideo = document.getElementById("localVideo");
+    const remoteVideo = document.getElementById("remoteVideo");
+    const placeholder = document.getElementById("placeholder");
+    const placeholderTitle = document.getElementById("placeholderTitle");
+    const placeholderDesc = document.getElementById("placeholderDesc");
+    const statusBar = document.getElementById("statusBar");
+    const onlineCountEl = document.getElementById("onlineCount");
+    const regionSelect = document.getElementById("regionSelect");
+    const reportBtn = document.getElementById("reportBtn");
+    const chatBox = document.getElementById("chatBox");
+    const messagesEl = document.getElementById("messages");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const camBtn = document.getElementById("camBtn");
+    const flipBtn = document.getElementById("flipBtn");
+    const chatToggleBtn = document.getElementById("chatToggleBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const startNextBtn = document.getElementById("startNextBtn");
+    const safetyModal = document.getElementById("safetyModal");
+    const agreeBtn = document.getElementById("agreeBtn");
+
+    let myUid = null;
+    let localStream = null;
+    let pc = null;
+    let currentRoomId = null;
+    let currentPartnerUid = null;
+    let activeListeners = [];
+    let pendingCandidates = [];
+    let facingMode = "user";
+    let micEnabled = true;
+    let camEnabled = true;
+    let isSearching = false;
+    const blockedUids = new Set(JSON.parse(localStorage.getItem("gm_blocked") || "[]"));
+
+    function setStatus(text) {
+      statusBar.textContent = text;
+    }
+
+    function addListener(ref, event, cb) {
+      ref.on(event, cb);
+      activeListeners.push({ ref, event, cb });
+    }
+
+    function clearListeners() {
+      activeListeners.forEach(({ ref, event, cb }) => ref.off(event, cb));
+      activeListeners = [];
+    }
+
+    async function initMedia() {
+      try {
+        if (localStream) {
+          localStream.getTracks().forEach(t => t.stop());
+        }
+        localStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode },
+          audio: true
+        });
+        localVideo.srcObject = localStream;
+        localVideo.style.transform = facingMode === "user" ? "scaleX(-1)" : "none";
+        localStream.getAudioTracks().forEach(t => (t.enabled = micEnabled));
+        localStream.getVideoTracks().forEach(t => (t.enabled = camEnabled));
+        return true;
+      } catch (err) {
+        setStatus("Camera/Mic permission needed");
+        alert("Please allow Camera and Microphone permissions to start video calling.");
+        return false;
+      }
+    }
+
+    async function initAuth() {
+      try {
+        const cred = await auth.signInAnonymously();
+        myUid = cred.user.uid;
+        const presRef = db.ref("online/" + myUid);
+        presRef.set(true);
+        presRef.onDisconnect().remove();
+        db.ref("online").on("value", snap => {
+          onlineCountEl.textContent = snap.numChildren() || 1;
+        });
+        setStatus("Connected • Ready");
+      } catch (e) {
+        setStatus("Firebase Auth error: " + e.message);
+      }
+    }
+
+    async function cleanupCall(notifyPartner = true) {
+      isSearching = false;
+      clearListeners();
+      pendingCandidates = [];
+
+      if (myUid) {
+        db.ref("queue/" + myUid).remove().catch(() => {});
+        db.ref("matches/" + myUid).remove().catch(() => {});
+      }
+
+      if (currentRoomId && notifyPartner) {
+        db.ref(`rooms/${currentRoomId}/ended`).set(true).catch(() => {});
+      }
+      currentRoomId = null;
+      currentPartnerUid = null;
+
+      if (pc) {
+        pc.ontrack = null;
+        pc.onicecandidate = null;
+        pc.onconnectionstatechange = null;
+        pc.close();
+        pc = null;
+      }
+
+      remoteVideo.srcObject = null;
+      placeholder.classList.remove("hidden");
+      reportBtn.style.display = "none";
+      chatBox.classList.add("hidden");
+      messagesEl.innerHTML = "";
+    }
+
+    function setupPeerConnection(roomId, role) {
+      pc = new RTCPeerConnection(rtcConfig);
+      pendingCandidates = [];
+
+      localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+
+      pc.ontrack = (event) => {
+        if (event.streams && event.streams[0]) {
+          remoteVideo.srcObject = event.streams[0];
+          placeholder.classList.add("hidden");
+        }
+      };
+
+      const myCandPath = role === "caller" ? "callerCandidates" : "calleeCandidates";
+      const peerCandPath = role === "caller" ? "calleeCandidates" : "callerCandidates";
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate) {
+          db.ref(`rooms/${roomId}/${myCandPath}`).push(event.candidate.toJSON());
+        }
+      };
+
+      pc.onconnectionstatechange = () => {
+        if (!pc) return;
+        if (pc.connectionState === "connected") {
+          setStatus("Live Connected");
+          placeholder.classList.add("hidden");
+          reportBtn.style.display = "flex";
+          chatBox.classList.remove("hidden");
+        } else if (pc.connectionState === "disconnected" || pc.connectionState === "failed") {
+          setStatus("Partner left • Tap Next");
+          placeholderTitle.textContent = "Partner Disconnected";
+          placeholderDesc.textContent = "Tap Next to meet someone new.";
+          placeholder.classList.remove("hidden");
+        }
+      };
+
+      addListener(db.ref(`rooms/${roomId}/${peerCandPath}`), "child_added", async (snap) => {
+        const data = snap.val();
+        if (!data || !pc) return;
+        const candidate = new RTCIceCandidate(data);
+        if (pc.remoteDescription && pc.remoteDescription.type) {
+          try { await pc.addIceCandidate(candidate); } catch (e) {}
+        } else {
+          pendingCandidates.push(candidate);
+        }
+      });
+
+      addListener(db.ref(`rooms/${roomId}/messages`), "child_added", (snap) => {
+        const msg = snap.val();
+        if (!msg) return;
+        const div = document.createElement("div");
+        div.className = "msg" + (msg.uid === myUid ? " me" : "");
+        div.textContent = msg.text;
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      });
+
+      const endedRef = db.ref(`rooms/${roomId}/ended`);
+      endedRef.onDisconnect().set(true);
+      addListener(endedRef, "value", (snap) => {
+        if (snap.val() === true) {
+          cleanupCall(false);
+          setStatus("Partner ended call");
+          placeholderTitle.textContent = "Call Ended";
+          placeholderDesc.textContent = "Tap Next to find a new match.";
+          startNextBtn.textContent = "Next";
+          startNextBtn.classList.add("next");
+        }
+      });
+    }
+
+    async function flushPendingCandidates() {
+      while (pendingCandidates.length && pc) {
+        const c = pendingCandidates.shift();
+        try { await pc.addIceCandidate(c); } catch (e) {}
+      }
+    }
+
+    async function startCaller(roomId, partnerUid) {
+      currentRoomId = roomId;
+      currentPartnerUid = partnerUid;
+      setStatus("Connecting...");
+      setupPeerConnection(roomId, "caller");
+
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      await db.ref(`rooms/${roomId}/offer`).set({ type: offer.type, sdp: offer.sdp });
+
+      addListener(db.ref(`rooms/${roomId}/answer`), "value", async (snap) => {
+        const answer = snap.val();
+        if (answer && pc && !pc.currentRemoteDescription) {
+          await pc.setRemoteDescription(new RTCSessionDescription(answer));
+          await flushPendingCandidates();
+        }
+      });
+    }
+
+    async function startCallee(roomId, partnerUid) {
+      currentRoomId = roomId;
+      currentPartnerUid = partnerUid;
+      setStatus("Connecting...");
+      setupPeerConnection(roomId, "callee");
+
+      addListener(db.ref(`rooms/${roomId}/offer`), "value", async (snap) => {
+        const offer = snap.val();
+        if (offer && pc && !pc.currentRemoteDescription) {
+          await pc.setRemoteDescription(new RTCSessionDescription(offer));
+          await flushPendingCandidates();
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          await db.ref(`rooms/${roomId}/answer`).set({ type: answer.type, sdp: answer.sdp });
+        }
+      });
+    }
+
+    async function findMatch() {
+      if (!myUid) await initAuth();
+      if (!localStream) {
+        const ok = await initMedia();
+        if (!ok) return;
+      }
+
+      await cleanupCall(true);
+      isSearching = true;
+      stopBtn.style.display = "flex";
+      startNextBtn.textContent = "Next";
+      startNextBtn.classList.add("next");
+      placeholderTitle.textContent = "Searching...";
+      placeholderDesc.textContent = "Finding someone online for you...";
+      setStatus("Searching for partner...");
+
+      const region = regionSelect.value;
+      const snap = await db.ref("queue").once("value");
+      const queue = snap.val() || {};
+
+      let matchedCandidate = null;
+      for (const uid of Object.keys(queue)) {
+        const entry = queue[uid];
+        if (!entry || uid === myUid || entry.claimedBy || blockedUids.has(uid)) continue;
+        if (region !== "Global" && entry.region !== "Global" && entry.region !== region) continue;
+
+        const res = await db.ref("queue/" + uid).transaction(curr => {
+          if (curr === null) return curr;
+          if (curr.claimedBy) return;
+          return { ...curr, claimedBy: myUid };
+        });
+
+        if (res.committed && res.snapshot.val() && res.snapshot.val().claimedBy === myUid) {
+          matchedCandidate = uid;
+          break;
+        }
+      }
+
+      if (!isSearching) return;
+
+      if (matchedCandidate) {
+        const roomId = db.ref("rooms").push().key;
+        await db.ref("queue/" + matchedCandidate).remove();
+        await db.ref("rooms/" + roomId).set({
+          caller: myUid,
+          callee: matchedCandidate,
+          createdAt: Date.now()
+        });
+        await db.ref("matches/" + matchedCandidate).set({ roomId, peerUid: myUid });
+        isSearching = false;
+        await startCaller(roomId, matchedCandidate);
+      } else {
+        const myQueueRef = db.ref("queue/" + myUid);
+        await myQueueRef.set({ uid: myUid, region, claimedBy: null, ts: Date.now() });
+        myQueueRef.onDisconnect().remove();
+
+        const myMatchRef = db.ref("matches/" + myUid);
+        myMatchRef.onDisconnect().remove();
+        addListener(myMatchRef, "value", async (s) => {
+          const match = s.val();
+          if (match && match.roomId && isSearching) {
+            isSearching = false;
+            myMatchRef.remove();
+            myQueueRef.remove();
+            await startCallee(match.roomId, match.peerUid);
+          }
+        });
+      }
+    }
+
+    // Button Handlers
+    agreeBtn.addEventListener("click", async () => {
+      safetyModal.classList.add("hidden");
+      await initMedia();
+      await initAuth();
+    });
+
+    startNextBtn.addEventListener("click", () => {
+      findMatch();
+    });
+
+    stopBtn.addEventListener("click", async () => {
+      await cleanupCall(true);
+      stopBtn.style.display = "none";
+      startNextBtn.textContent = "Start";
+      startNextBtn.classList.remove("next");
+      placeholderTitle.textContent = "GlobalMeet";
+      placeholderDesc.textContent = "Tap Start to connect with a random person live.";
+      setStatus("Stopped");
+    });
+
+    micBtn.addEventListener("click", () => {
+      micEnabled = !micEnabled;
+      if (localStream) localStream.getAudioTracks().forEach(t => (t.enabled = micEnabled));
+      micBtn.classList.toggle("off", !micEnabled);
+      micBtn.textContent = micEnabled ? "🎙️" : "🔇";
+    });
+
+    camBtn.addEventListener("click", () => {
+      camEnabled = !camEnabled;
+      if (localStream) localStream.getVideoTracks().forEach(t => (t.enabled = camEnabled));
+      camBtn.classList.toggle("off", !camEnabled);
+      camBtn.textContent = camEnabled ? "📷" : "🚫";
+    });
+
+    flipBtn.addEventListener("click", async () => {
+      facingMode = facingMode === "user" ? "environment" : "user";
+      const ok = await initMedia();
+      if (ok && pc) {
+        const newTrack = localStream.getVideoTracks()[0];
+        const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+        if (sender && newTrack) sender.replaceTrack(newTrack);
+      }
+    });
+
+    chatToggleBtn.addEventListener("click", () => {
+      if (!currentRoomId) return;
+      chatBox.classList.toggle("hidden");
+    });
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text || !currentRoomId || !myUid) return;
+      db.ref(`rooms/${currentRoomId}/messages`).push({
+        uid: myUid,
+        text,
+        ts: Date.now()
+      });
+      chatInput.value = "";
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    reportBtn.addEventListener("click", async () => {
+      if (!currentPartnerUid) return;
+      if (confirm("Report and block this user?")) {
+        blockedUids.add(currentPartnerUid);
+        localStorage.setItem("gm_blocked", JSON.stringify([...blockedUids]));
+        await db.ref("reports").push({
+          reporter: myUid,
+          reported: currentPartnerUid,
+          roomId: currentRoomId,
+          ts: Date.now()
+        });
+        findMatch();
+      }
+    });
+  </script>
+</body>
+</html>
