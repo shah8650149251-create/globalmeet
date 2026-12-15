@@ -1,0 +1,22 @@
+{
+  "name": "RandoChat",
+  "short_name": "RandoChat",
+  "description": "Instant random video chat with Google and Guest login, country filters, and direct ID calling.",
+  "start_url": "/globalmeet/",
+  "scope": "/globalmeet/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    {
+      "src": "https://shah8650149251-create.github.io/globalmeet/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://shah8650149251-create.github.io/globalmeet/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
