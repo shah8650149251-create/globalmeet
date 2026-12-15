@@ -121,93 +121,139 @@
       position: absolute; inset: 0; z-index: 2;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 24px;
-      background: radial-gradient(circle at top, #1e293b 0%, #070b14 75%);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.16), transparent 55%),
+        linear-gradient(180deg, #090e1a 0%, #070b14 100%);
     }
     .placeholder.hidden { display: none; }
-    .pulse-ring {
-      width: 84px; height: 84px; border-radius: 50%;
-      background: linear-gradient(135deg, #ec4899, #6366f1);
+
+    .radar-wrap {
+      position: relative; width: 190px; height: 190px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 34px; margin-bottom: 18px;
-      box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55);
-      animation: pulse 1.8s infinite;
+      margin-bottom: 14px;
+    }
+    .radar-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      pointer-events: none;
+    }
+    .radar-ring.r1 { width: 124px; height: 124px; }
+    .radar-ring.r2 { width: 158px; height: 158px; }
+    .radar-ring.r3 { width: 190px; height: 190px; }
+
+    .pulse-ring {
+      position: relative; z-index: 2;
+      width: 92px; height: 92px; border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #38bdf8 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.45), 0 0 0 0 rgba(236, 72, 153, 0.45);
+      animation: pulse 2s infinite;
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55); }
-      70% { box-shadow: 0 0 0 22px rgba(236, 72, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+      0% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.45), 0 0 0 0 rgba(236, 72, 153, 0.45); }
+      70% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.45), 0 0 0 24px rgba(236, 72, 153, 0); }
+      100% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.45), 0 0 0 0 rgba(236, 72, 153, 0); }
     }
-    .placeholder h2 { font-size: 22px; margin-bottom: 8px; }
-    .placeholder p { font-size: 14px; color: #94a3b8; max-width: 290px; line-height: 1.45; }
+    .placeholder h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 8px; color: #f8fafc; }
+    .placeholder p { font-size: 14.5px; color: #94a3b8; max-width: 300px; line-height: 1.45; }
+    .placeholder p strong { color: #cbd5e1; font-weight: 700; }
 
     .local-wrap {
-      position: absolute; top: 102px; right: 12px; z-index: 10;
-      width: 104px; height: 146px; border-radius: 16px; overflow: hidden;
-      border: 2px solid rgba(255,255,255,0.28);
-      background: #1e293b; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      position: absolute; top: 104px; right: 14px; z-index: 10;
+      width: 112px; height: 158px; border-radius: 18px; overflow: hidden;
+      padding: 2px;
+      background: linear-gradient(135deg, #f472b6, #818cf8, #38bdf8);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
     }
-    #localVideo { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    #localVideo {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 16px; background: #1e293b; transform: scaleX(-1);
+    }
+    .local-badge {
+      position: absolute; left: 8px; bottom: 8px; z-index: 2;
+      background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #e2e8f0; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
 
     .topbar {
       position: relative; z-index: 12;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px 6px;
+      padding: 12px 14px 6px;
       background: linear-gradient(to bottom, rgba(7,11,20,0.92), transparent);
-      gap: 6px;
+      gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .brand-title { font-weight: 800; font-size: 17px; }
-    .online-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11px; background: rgba(15,23,42,0.8);
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 3px 8px; border-radius: 999px; color: #cbd5e1; white-space: nowrap;
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-    .dot.off { background: #64748b; }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .top-logo { width: 28px; height: 28px; flex-shrink: 0; }
+    .brand-title { font-weight: 800; font-size: 19px; letter-spacing: -0.2px; }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; }
     select.region-select {
-      background: rgba(15,23,42,0.85); color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 10px;
-      padding: 6px 6px; font-size: 12px; outline: none; max-width: 82px;
+      background: rgba(15,23,42,0.88); color: #f8fafc;
+      border: 1px solid rgba(148,163,184,0.28); border-radius: 12px;
+      padding: 6px 8px; font-size: 12.5px; font-weight: 600; outline: none;
     }
     .pill-btn {
-      height: 32px; padding: 0 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(15,23,42,0.85); color: #f8fafc;
-      font-size: 12px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      height: 34px; padding: 0 11px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.88); color: #f8fafc;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
     .icon-btn-sm {
-      width: 32px; height: 32px; border-radius: 10px; border: none;
+      width: 34px; height: 34px; border-radius: 12px; border: none;
       background: rgba(239,68,68,0.22); color: #fca5a5;
       font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
 
     .subbar {
       position: relative; z-index: 11;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      padding: 2px 12px 6px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+      padding: 4px 14px 8px;
     }
+    .subbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-bar {
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(15,23,42,0.78); border: 1px solid rgba(255,255,255,0.12);
-      font-size: 12px; color: #e2e8f0; backdrop-filter: blur(6px);
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.22);
+      font-size: 12.5px; font-weight: 600; color: #cbd5e1; backdrop-filter: blur(6px);
+      display: inline-flex; align-items: center; gap: 6px;
     }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+    .status-dot.live { background: #22c55e; }
+
+    .saved-chip {
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.22);
+      font-size: 12.5px; font-weight: 600; color: #e2e8f0; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .online-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 5px 12px; border-radius: 999px; color: #6ee7b7; white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+    .dot.off { background: #64748b; }
+
     .partner-pill {
       display: none; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px;
+      padding: 5px 11px; border-radius: 999px;
       background: rgba(99,102,241,0.28); border: 1px solid rgba(129,140,248,0.4);
       font-size: 12px; color: #f8fafc; backdrop-filter: blur(6px);
     }
     .save-partner-btn {
-      display: none; padding: 4px 10px; border-radius: 999px; border: none;
+      display: none; padding: 5px 11px; border-radius: 999px; border: none;
       background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a;
       font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .save-partner-btn.saved { background: #22c55e; color: #fff; }
 
     .chat-box {
-      position: absolute; left: 12px; right: 12px; bottom: 88px; z-index: 12;
+      position: absolute; left: 12px; right: 12px; bottom: 94px; z-index: 12;
       display: flex; flex-direction: column; gap: 8px; pointer-events: none;
     }
     .chat-box.hidden { display: none; }
@@ -235,27 +281,30 @@
 
     .controls {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 15;
-      display: flex; align-items: center; justify-content: space-around;
-      padding: 12px 10px calc(12px + env(safe-area-inset-bottom));
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
+      padding: 14px 14px calc(16px + env(safe-area-inset-bottom));
       background: linear-gradient(to top, rgba(7,11,20,0.96), rgba(7,11,20,0.45), transparent);
     }
     .ctrl-btn {
-      width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(30,41,59,0.9); color: #f8fafc;
+      width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(30,41,59,0.88); color: #f8fafc;
       font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
-    .ctrl-btn.off { background: #dc2626; border-color: #ef4444; }
+    .ctrl-btn.off { background: #ef4444; border-color: #f87171; color: #fff; }
     .main-btn {
-      height: 48px; padding: 0 20px; border-radius: 999px; border: none;
+      height: 50px; padding: 0 22px; border-radius: 999px; border: none;
       background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(34,197,94,0.35);
+      color: #fff; font-weight: 800; font-size: 16px; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(34,197,94,0.38);
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
     }
-    .main-btn.next { background: linear-gradient(135deg, #ec4899, #6366f1); box-shadow: 0 6px 18px rgba(99,102,241,0.4); }
+    .main-btn.next { background: linear-gradient(135deg, #ec4899, #6366f1); box-shadow: 0 6px 20px rgba(99,102,241,0.42); }
     .stop-btn {
-      width: 46px; height: 46px; border-radius: 50%; border: none;
+      width: 50px; height: 50px; border-radius: 50%; border: none;
       background: #ef4444; color: #fff; font-size: 18px; cursor: pointer;
-      display: none; align-items: center; justify-content: center;
+      display: none; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     /* ================= MODALS ================= */
@@ -297,6 +346,19 @@
     }
     .gender-btn.active-male { background: rgba(59,130,246,0.22); border-color: #3b82f6; color: #93c5fd; }
     .gender-btn.active-female { background: rgba(236,72,153,0.22); border-color: #ec4899; color: #f9a8d4; }
+
+    .choice-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .choice-btn {
+      width: 100%; padding: 14px; border-radius: 14px;
+      border: 1.5px solid rgba(148,163,184,0.22);
+      background: #0f172a; color: #f8fafc;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .choice-btn.male:hover { border-color: #3b82f6; background: rgba(59,130,246,0.18); color: #93c5fd; }
+    .choice-btn.female:hover { border-color: #ec4899; background: rgba(236,72,153,0.18); color: #f9a8d4; }
+    .choice-btn.any:hover { border-color: #38bdf8; background: rgba(56,189,248,0.18); color: #7dd3fc; }
+
     .primary-btn {
       width: 100%; padding: 13px; border-radius: 12px; border: none;
       background: linear-gradient(135deg, #ec4899, #6366f1);
@@ -359,15 +421,15 @@
       <div class="w-brand">
         <svg class="w-logo" viewBox="0 0 64 64" fill="none">
           <defs>
-            <linearGradient id="g1" x1="8" y1="8" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <linearGradient id="wg1" x1="8" y1="8" x2="46" y2="46" gradientUnits="userSpaceOnUse">
               <stop stop-color="#fb7185"/><stop offset="1" stop-color="#c084fc"/>
             </linearGradient>
-            <linearGradient id="g2" x1="22" y1="20" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+            <linearGradient id="wg2" x1="22" y1="20" x2="58" y2="56" gradientUnits="userSpaceOnUse">
               <stop stop-color="#818cf8"/><stop offset="1" stop-color="#38bdf8"/>
             </linearGradient>
           </defs>
-          <path d="M36 24c0-9.94-8.95-18-20-18S-4 14.06-4 24c0 4.4 1.75 8.43 4.65 11.55L-2 43l9.2-2.6c1.5.38 3.12.6 4.8.6 11.05 0 24-7.06 24-17z" transform="translate(8 4)" fill="url(#g1)"/>
-          <path d="M56 36c0 8.28-7.61 15-17 15-1.9 0-3.73-.28-5.44-.79L26 53l2.2-6.12C25.56 44.1 24 40.24 24 36c0-8.28 7.61-15 17-15s15 6.72 15 15z" fill="url(#g2)" opacity="0.92"/>
+          <path d="M36 24c0-9.94-8.95-18-20-18S-4 14.06-4 24c0 4.4 1.75 8.43 4.65 11.55L-2 43l9.2-2.6c1.5.38 3.12.6 4.8.6 11.05 0 24-7.06 24-17z" transform="translate(8 4)" fill="url(#wg1)"/>
+          <path d="M56 36c0 8.28-7.61 15-17 15-1.9 0-3.73-.28-5.44-.79L26 53l2.2-6.12C25.56 44.1 24 40.24 24 36c0-8.28 7.61-15 17-15s15 6.72 15 15z" fill="url(#wg2)" opacity="0.92"/>
           <circle cx="17" cy="26" r="2.3" fill="#fff"/>
           <circle cx="24" cy="26" r="2.3" fill="#fff"/>
           <circle cx="31" cy="26" r="2.3" fill="#fff"/>
@@ -558,22 +620,46 @@
     <video id="remoteVideo" autoplay playsinline></video>
 
     <div id="placeholder" class="placeholder">
-      <div class="pulse-ring">🎥</div>
+      <div class="radar-wrap">
+        <span class="radar-ring r1"></span>
+        <span class="radar-ring r2"></span>
+        <span class="radar-ring r3"></span>
+        <div class="pulse-ring">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 7l-7 5 7 5V7z"/>
+            <rect x="1" y="5" width="15" height="14" rx="3"/>
+          </svg>
+        </div>
+      </div>
       <h2 id="placeholderTitle">RandoChat</h2>
-      <p id="placeholderDesc">Tap <strong>Start</strong> to connect live with opposite gender.</p>
+      <p id="placeholderDesc">Tap <strong>Start</strong> to choose Male, Female, or Anyone.</p>
     </div>
 
     <div class="topbar">
       <div class="brand">
+        <svg class="top-logo" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="tg1" x1="8" y1="8" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fb7185"/><stop offset="1" stop-color="#c084fc"/>
+            </linearGradient>
+            <linearGradient id="tg2" x1="22" y1="20" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/><stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <path d="M36 24c0-9.94-8.95-18-20-18S-4 14.06-4 24c0 4.4 1.75 8.43 4.65 11.55L-2 43l9.2-2.6c1.5.38 3.12.6 4.8.6 11.05 0 24-7.06 24-17z" transform="translate(8 4)" fill="url(#tg1)"/>
+          <path d="M56 36c0 8.28-7.61 15-17 15-1.9 0-3.73-.28-5.44-.79L26 53l2.2-6.12C25.56 44.1 24 40.24 24 36c0-8.28 7.61-15 17-15s15 6.72 15 15z" fill="url(#tg2)" opacity="0.92"/>
+          <circle cx="17" cy="26" r="2.3" fill="#fff"/>
+          <circle cx="24" cy="26" r="2.3" fill="#fff"/>
+          <circle cx="31" cy="26" r="2.3" fill="#fff"/>
+        </svg>
         <span class="brand-title">RandoChat</span>
-        <span class="online-pill"><span class="dot"></span><span id="onlineCount">1</span></span>
       </div>
       <div class="top-actions">
-        <button id="savedBtn" class="pill-btn" title="Saved Contacts & Direct Call">👥 Saved</button>
-        <button id="profileBtn" class="pill-btn" title="Your Profile & Unique ID">👤 ID</button>
-        <select id="regionSelect" class="region-select" title="Region">
-          <option value="Global">🌍 All</option>
+        <button id="profileBtn" class="pill-btn" title="Your Profile & Unique ID">👤 RC-864529</button>
+        <select id="regionSelect" class="region-select" title="Country / Region">
+          <option value="Global">🌐 All</option>
           <option value="India">🇮🇳 IN</option>
+          <option value="Pakistan">🇵🇰 PK</option>
           <option value="USA">🇺🇸 US</option>
           <option value="UK">🇬🇧 UK</option>
         </select>
@@ -582,13 +668,18 @@
     </div>
 
     <div class="subbar">
-      <div id="statusBar" class="status-bar">Ready</div>
-      <div id="partnerPill" class="partner-pill"></div>
-      <button id="savePartnerBtn" class="save-partner-btn">⭐ Save</button>
+      <div class="subbar-left">
+        <div id="statusBar" class="status-bar"><span id="statusDot" class="status-dot"></span><span id="statusText">Stopped</span></div>
+        <button id="savedBtn" class="saved-chip" title="Saved Contacts & Direct Call">👥 Saved</button>
+        <div id="partnerPill" class="partner-pill"></div>
+        <button id="savePartnerBtn" class="save-partner-btn">⭐ Save</button>
+      </div>
+      <span class="online-pill"><span class="dot"></span><span id="onlineCount">1</span> Live</span>
     </div>
 
     <div class="local-wrap">
       <video id="localVideo" autoplay playsinline muted></video>
+      <div class="local-badge">👤 You</div>
     </div>
 
     <div id="chatBox" class="chat-box hidden">
@@ -605,7 +696,23 @@
       <button id="flipBtn" class="ctrl-btn" title="Flip Camera">🔄</button>
       <button id="chatToggleBtn" class="ctrl-btn" title="Toggle Chat">💬</button>
       <button id="stopBtn" class="stop-btn" title="Stop Call">✖</button>
-      <button id="startNextBtn" class="main-btn">Start</button>
+      <button id="startNextBtn" class="main-btn">▶ Start</button>
+    </div>
+  </div>
+
+  <!-- ================= MATCH PREFERENCE CHOICE MODAL ================= -->
+  <div id="matchChoiceModal" class="modal-bg high hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Kis se Connect Karna Hai?</h3>
+        <button class="close-x" id="closeMatchChoiceBtn">✕</button>
+      </div>
+      <p class="sub">Apni pasand chunein—usi se live video call connect hoga.</p>
+      <div class="choice-stack">
+        <button type="button" id="chooseMaleMatchBtn" class="choice-btn male">♂️ Male se Connect</button>
+        <button type="button" id="chooseFemaleMatchBtn" class="choice-btn female">♀️ Female se Connect</button>
+        <button type="button" id="chooseAnyMatchBtn" class="choice-btn any">🌐 Kisi se bhi (Anyone)</button>
+      </div>
     </div>
   </div>
 
@@ -648,7 +755,7 @@
       <label class="field-label" for="nameInput">Aapka Naam</label>
       <input id="nameInput" class="text-input" type="text" placeholder="Jaise: Rahul ya Priya" maxlength="20" />
 
-      <label class="field-label">Aapka Gender (♂️ ↔ ♀️ Auto Match)</label>
+      <label class="field-label">Aapka Gender</label>
       <div class="gender-row">
         <button type="button" id="maleBtn" class="gender-btn">♂️ Man</button>
         <button type="button" id="femaleBtn" class="gender-btn">♀️ Woman</button>
@@ -710,7 +817,7 @@
   <!-- ================= INCOMING / OUTGOING CALL MODALS ================= -->
   <div id="incomingModal" class="modal-bg high hidden">
     <div class="modal">
-      <div class="pulse-ring" style="margin:0 auto 14px;">📞</div>
+      <div class="pulse-ring" style="margin:0 auto 14px;width:76px;height:76px;font-size:30px;">📞</div>
       <h3>Incoming Video Call</h3>
       <p id="incomingCallerText" class="sub" style="color:#f8fafc;font-weight:700;font-size:15px;"></p>
       <div class="call-actions">
@@ -722,7 +829,7 @@
 
   <div id="outgoingModal" class="modal-bg high hidden">
     <div class="modal">
-      <div class="pulse-ring" style="margin:0 auto 14px;">📲</div>
+      <div class="pulse-ring" style="margin:0 auto 14px;width:76px;height:76px;font-size:30px;">📲</div>
       <h3>Calling...</h3>
       <p id="outgoingTargetText" class="sub"></p>
       <button id="cancelOutgoingBtn" class="primary-btn" style="background:#ef4444;">Cancel Call</button>
@@ -795,6 +902,13 @@
     const phoneLoginBtn = document.getElementById("phoneLoginBtn");
     const guestLoginBtn = document.getElementById("guestLoginBtn");
 
+    // Match Choice Modal
+    const matchChoiceModal = document.getElementById("matchChoiceModal");
+    const closeMatchChoiceBtn = document.getElementById("closeMatchChoiceBtn");
+    const chooseMaleMatchBtn = document.getElementById("chooseMaleMatchBtn");
+    const chooseFemaleMatchBtn = document.getElementById("chooseFemaleMatchBtn");
+    const chooseAnyMatchBtn = document.getElementById("chooseAnyMatchBtn");
+
     // Phone Modal
     const phoneModal = document.getElementById("phoneModal");
     const closePhoneBtn = document.getElementById("closePhoneBtn");
@@ -828,7 +942,8 @@
     const placeholder = document.getElementById("placeholder");
     const placeholderTitle = document.getElementById("placeholderTitle");
     const placeholderDesc = document.getElementById("placeholderDesc");
-    const statusBar = document.getElementById("statusBar");
+    const statusTextEl = document.getElementById("statusText");
+    const statusDotEl = document.getElementById("statusDot");
     const partnerPill = document.getElementById("partnerPill");
     const savePartnerBtn = document.getElementById("savePartnerBtn");
     const onlineCountEl = document.getElementById("onlineCount");
@@ -872,6 +987,7 @@
     let myUid = null;
     let myProfile = null;
     let selectedGender = "";
+    let desiredMatchGender = "any"; // "male" | "female" | "any"
     let localStream = null;
     let pc = null;
     let videoSender = null;
@@ -902,8 +1018,16 @@
       toastEl._t = setTimeout(() => { toastEl.style.display = "none"; }, 3200);
     }
 
-    function setStatus(text) { statusBar.textContent = text; }
+    function setStatus(text, isLive = false) {
+      statusTextEl.textContent = text;
+      statusDotEl.classList.toggle("live", isLive);
+    }
     function genderIcon(g) { return g === "female" ? "♀️" : "♂️"; }
+    function matchChoiceLabel(choice) {
+      if (choice === "male") return "Male ♂️";
+      if (choice === "female") return "Female ♀️";
+      return "Anyone 🌐";
+    }
 
     // Language Switcher
     function applyLanguage(lang) {
@@ -976,7 +1100,7 @@
         localStream.getVideoTracks().forEach(t => (t.enabled = camEnabled));
         return true;
       } catch (err) {
-        setStatus("Camera/Mic permission needed");
+        setStatus("Camera/Mic needed", false);
         alert("Please allow Camera and Microphone permissions to start video calling.");
         return false;
       }
@@ -1047,9 +1171,8 @@
       myUniqueIdDisplay.textContent = gmId;
       myProfileBadge.textContent = `${genderIcon(gender)} ${name}`;
       profileBtn.textContent = `👤 ${gmId}`;
-      const targetLabel = gender === "male" ? "Woman ♀️" : "Man ♂️";
-      placeholderDesc.innerHTML = `Tap <strong>Start</strong> to connect with <strong>${targetLabel}</strong> live.`;
-      setStatus(`Ready • ${genderIcon(gender)} ${name}`);
+      placeholderDesc.innerHTML = `Tap <strong>Start</strong> to choose Male, Female, or Anyone.`;
+      setStatus("Ready", false);
 
       profileModal.classList.add("hidden");
       phoneModal.classList.add("hidden");
@@ -1196,6 +1319,7 @@
     // Logout
     logoutBtn.addEventListener("click", async () => {
       savedModal.classList.add("hidden");
+      matchChoiceModal.classList.add("hidden");
       cancelOutgoingCall();
       await cleanupCall(true);
       if (myUid) {
@@ -1376,16 +1500,16 @@
       pc.onconnectionstatechange = () => {
         if (!pc) return;
         if (pc.connectionState === "connected") {
-          setStatus("Live Connected");
+          setStatus("Live Connected", true);
           placeholder.classList.add("hidden");
           reportBtn.style.display = "flex";
           showPartnerHeader(currentPartner);
           chatBox.classList.remove("hidden");
           stopBtn.style.display = "flex";
-          startNextBtn.textContent = "Next";
+          startNextBtn.innerHTML = "⏭ Next";
           startNextBtn.classList.add("next");
         } else if (pc.connectionState === "disconnected" || pc.connectionState === "failed") {
-          setStatus("Partner left • Tap Next");
+          setStatus("Disconnected", false);
           placeholderTitle.textContent = "Partner Disconnected";
           placeholderDesc.textContent = "Tap Next to meet someone new.";
           placeholder.classList.remove("hidden");
@@ -1418,10 +1542,10 @@
       addListener(endedRef, "value", (snap) => {
         if (snap.val() === true) {
           cleanupCall(false);
-          setStatus("Partner ended call");
+          setStatus("Call Ended", false);
           placeholderTitle.textContent = "Call Ended";
           placeholderDesc.textContent = "Tap Next to find a new match.";
-          startNextBtn.textContent = "Next";
+          startNextBtn.innerHTML = "⏭ Next";
           startNextBtn.classList.add("next");
         }
       });
@@ -1437,7 +1561,7 @@
     async function startCaller(roomId, partnerInfo) {
       currentRoomId = roomId;
       currentPartner = partnerInfo;
-      setStatus("Connecting...");
+      setStatus("Connecting...", true);
       showPartnerHeader(partnerInfo);
       setupPeerConnection(roomId, "caller");
 
@@ -1457,7 +1581,7 @@
     async function startCallee(roomId, partnerInfo) {
       currentRoomId = roomId;
       currentPartner = partnerInfo;
-      setStatus("Connecting...");
+      setStatus("Connecting...", true);
       showPartnerHeader(partnerInfo);
       setupPeerConnection(roomId, "callee");
 
@@ -1473,10 +1597,17 @@
       });
     }
 
-    async function tryClaimOppositeFromQueue() {
+    function isEntryCompatible(entry, myChoice) {
+      if (!entry || !entry.gender) return false;
+      const theirChoice = entry.targetGender || "any";
+      const matchesMyChoice = (myChoice === "any") || (entry.gender === myChoice);
+      const matchesTheirChoice = (theirChoice === "any") || (myProfile.gender === theirChoice);
+      return matchesMyChoice && matchesTheirChoice;
+    }
+
+    async function tryClaimFromQueue() {
       if (!isSearching || !myProfile) return false;
       const region = regionSelect.value;
-      const targetGender = myProfile.gender === "male" ? "female" : "male";
 
       const snap = await db.ref("queue").once("value");
       const queue = snap.val() || {};
@@ -1484,7 +1615,7 @@
       for (const uid of Object.keys(queue)) {
         const entry = queue[uid];
         if (!entry || uid === myUid || entry.claimedBy || blockedUids.has(uid)) continue;
-        if (entry.gender !== targetGender) continue;
+        if (!isEntryCompatible(entry, desiredMatchGender)) continue;
         if (region !== "Global" && entry.region !== "Global" && entry.region !== region) continue;
 
         const res = await db.ref("queue/" + uid).transaction(curr => {
@@ -1525,8 +1656,10 @@
       return false;
     }
 
-    async function findMatch() {
+    async function findMatch(choice = desiredMatchGender) {
       if (!myProfile) return;
+      desiredMatchGender = choice;
+
       if (!localStream) {
         const ok = await initMedia();
         if (!ok) return;
@@ -1536,15 +1669,15 @@
       await cleanupCall(true);
       isSearching = true;
       stopBtn.style.display = "flex";
-      startNextBtn.textContent = "Next";
+      startNextBtn.innerHTML = "⏭ Next";
       startNextBtn.classList.add("next");
 
-      const targetLabel = myProfile.gender === "male" ? "Woman ♀️" : "Man ♂️";
+      const targetLabel = matchChoiceLabel(desiredMatchGender);
       placeholderTitle.textContent = `Searching ${targetLabel}...`;
-      placeholderDesc.textContent = `Finding an online ${targetLabel} for you...`;
-      setStatus(`Searching ${targetLabel}...`);
+      placeholderDesc.textContent = `Connecting you with ${targetLabel}...`;
+      setStatus(`Searching ${targetLabel}...`, true);
 
-      const matchedNow = await tryClaimOppositeFromQueue();
+      const matchedNow = await tryClaimFromQueue();
       if (matchedNow || !isSearching) return;
 
       const region = regionSelect.value;
@@ -1554,6 +1687,7 @@
         name: myProfile.name,
         gmId: myProfile.gmId,
         gender: myProfile.gender,
+        targetGender: desiredMatchGender,
         region,
         claimedBy: null,
         ts: Date.now()
@@ -1574,15 +1708,33 @@
             uid: match.peerUid,
             name: match.peerName || "User",
             gmId: match.peerGmId || "ID",
-            gender: match.peerGender || (myProfile.gender === "male" ? "female" : "male")
+            gender: match.peerGender || (desiredMatchGender === "female" ? "female" : "male")
           });
         }
       });
 
       searchTimer = setInterval(() => {
-        if (isSearching) tryClaimOppositeFromQueue();
+        if (isSearching) tryClaimFromQueue();
       }, 2500);
     }
+
+    function openMatchChoiceModal() {
+      matchChoiceModal.classList.remove("hidden");
+    }
+
+    closeMatchChoiceBtn.addEventListener("click", () => matchChoiceModal.classList.add("hidden"));
+    chooseMaleMatchBtn.addEventListener("click", () => {
+      matchChoiceModal.classList.add("hidden");
+      findMatch("male");
+    });
+    chooseFemaleMatchBtn.addEventListener("click", () => {
+      matchChoiceModal.classList.add("hidden");
+      findMatch("female");
+    });
+    chooseAnyMatchBtn.addEventListener("click", () => {
+      matchChoiceModal.classList.add("hidden");
+      findMatch("any");
+    });
 
     async function startDirectCall(targetUid, targetInfo) {
       if (!myProfile) return;
@@ -1633,17 +1785,16 @@
     }
 
     // Controls
-    startNextBtn.addEventListener("click", () => findMatch());
+    startNextBtn.addEventListener("click", () => openMatchChoiceModal());
     stopBtn.addEventListener("click", async () => {
       cancelOutgoingCall();
       await cleanupCall(true);
       stopBtn.style.display = "none";
-      startNextBtn.textContent = "Start";
+      startNextBtn.innerHTML = "▶ Start";
       startNextBtn.classList.remove("next");
       placeholderTitle.textContent = "RandoChat";
-      const targetLabel = myProfile && myProfile.gender === "male" ? "Woman ♀️" : "Man ♂️";
-      placeholderDesc.innerHTML = `Tap <strong>Start</strong> to connect with <strong>${targetLabel}</strong> live.`;
-      setStatus("Stopped");
+      placeholderDesc.innerHTML = `Tap <strong>Start</strong> to choose Male, Female, or Anyone.`;
+      setStatus("Stopped", false);
     });
 
     micBtn.addEventListener("click", () => {
@@ -1769,7 +1920,7 @@
         blockedUids.add(currentPartner.uid);
         localStorage.setItem("gm_blocked", JSON.stringify([...blockedUids]));
         await db.ref("reports").push({ reporter: myUid, reported: currentPartner.uid, roomId: currentRoomId, ts: Date.now() });
-        findMatch();
+        openMatchChoiceModal();
       }
     });
   </script>
