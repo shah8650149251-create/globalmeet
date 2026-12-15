@@ -336,9 +336,6 @@
       border: 1px solid rgba(255,255,255,0.16);
       background: #0f172a; color: #fff; font-size: 14px; outline: none;
     }
-    .phone-row { display: flex; gap: 8px; }
-    .phone-row .code-input { width: 76px; text-align: center; }
-    .phone-row .num-input { flex: 1; }
     .gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .gender-btn {
       padding: 12px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.16);
@@ -413,7 +410,6 @@
 </head>
 <body>
   <div id="toast" class="toast"></div>
-  <div id="recaptcha-container"></div>
 
   <!-- ================= WELCOME / LOGIN INTERFACE ================= -->
   <div id="welcomeScreen" class="welcome-screen">
@@ -589,13 +585,6 @@
           <span id="googleBtnText">Continue with Google</span>
         </button>
 
-        <button id="phoneLoginBtn" class="auth-btn" type="button">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="#93c5fd">
-            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
-          </svg>
-          <span id="phoneBtnText">Continue with Phone Number</span>
-        </button>
-
         <button id="guestLoginBtn" class="guest-btn" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#93c5fd">
             <path d="M12 4c-2.2 0-4 1.2-4.6 3h9.2C16 5.2 14.2 4 12 4zM3 10h18v1.5H3V10zm4.5 3.5a3 3 0 100 6 3 3 0 000-6zm9 0a3 3 0 100 6 3 3 0 000-6zm-9 1.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm9 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm-5.5 1h2v1.2h-2V16z"/>
@@ -712,33 +701,6 @@
         <button type="button" id="chooseMaleMatchBtn" class="choice-btn male">♂️ Male se Connect</button>
         <button type="button" id="chooseFemaleMatchBtn" class="choice-btn female">♀️ Female se Connect</button>
         <button type="button" id="chooseAnyMatchBtn" class="choice-btn any">🌐 Kisi se bhi (Anyone)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= PHONE NUMBER OTP MODAL ================= -->
-  <div id="phoneModal" class="modal-bg hidden">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>📱 Phone Number Login</h3>
-        <button class="close-x" id="closePhoneBtn">✕</button>
-      </div>
-      <p class="sub">Apna mobile number dalein, OTP verify karke login karein.</p>
-
-      <div id="phoneStep1">
-        <label class="field-label">Mobile Number</label>
-        <div class="phone-row">
-          <input id="countryCodeInput" class="text-input code-input" type="text" value="+91" maxlength="5" />
-          <input id="phoneNumInput" class="text-input num-input" type="tel" placeholder="9389132323" maxlength="12" />
-        </div>
-        <button id="sendOtpBtn" class="primary-btn">Send OTP</button>
-      </div>
-
-      <div id="phoneStep2" style="display:none;">
-        <label class="field-label">6-Digit OTP Dalein</label>
-        <input id="otpInput" class="text-input" type="text" inputmode="numeric" placeholder="123456" maxlength="6" />
-        <button id="verifyOtpBtn" class="primary-btn">Verify &amp; Login</button>
-        <button id="backToPhoneBtn" class="secondary-btn">Number Badlein</button>
       </div>
     </div>
   </div>
@@ -866,7 +828,6 @@
         headline: "Connect Instantly with Strangers",
         sub: "No registration required • 100% anonymous & safe",
         google: "Continue with Google",
-        phone: "Continue with Phone Number",
         guest: "Login as Guest (No account needed)",
         footer1: "🔒 Encrypted & Safe • Must be 18+ to enter • Report button in chats",
         footer2: "By tapping, you agree to our"
@@ -876,7 +837,6 @@
         headline: "अजनबियों से तुरंत जुड़ें",
         sub: "कोई लंबा फॉर्म नहीं • 100% सुरक्षित और आसान",
         google: "Google के साथ जारी रखें",
-        phone: "मोबाइल नंबर से लॉगिन करें",
         guest: "गेस्ट लॉगिन (बिना अकाउंट के)",
         footer1: "🔒 सुरक्षित और एन्क्रिप्टेड • 18+ ज़रूरी • चैट में रिपोर्ट बटन",
         footer2: "आगे बढ़कर आप हमारी शर्तों से सहमत हैं:"
@@ -886,7 +846,6 @@
         headline: "Strangers se Turant Connect Hon",
         sub: "No long signup • 100% anonymous & safe",
         google: "Google se Continue Karein",
-        phone: "Phone Number se Login Karein",
         guest: "Guest Login (Bina account ke)",
         footer1: "🔒 Encrypted & Safe • 18+ zaroori • Chat me Report button",
         footer2: "Tap karke aap agree karte hain:"
@@ -899,7 +858,6 @@
     const mainApp = document.getElementById("mainApp");
     const langSelect = document.getElementById("langSelect");
     const googleLoginBtn = document.getElementById("googleLoginBtn");
-    const phoneLoginBtn = document.getElementById("phoneLoginBtn");
     const guestLoginBtn = document.getElementById("guestLoginBtn");
 
     // Match Choice Modal
@@ -908,18 +866,6 @@
     const chooseMaleMatchBtn = document.getElementById("chooseMaleMatchBtn");
     const chooseFemaleMatchBtn = document.getElementById("chooseFemaleMatchBtn");
     const chooseAnyMatchBtn = document.getElementById("chooseAnyMatchBtn");
-
-    // Phone Modal
-    const phoneModal = document.getElementById("phoneModal");
-    const closePhoneBtn = document.getElementById("closePhoneBtn");
-    const phoneStep1 = document.getElementById("phoneStep1");
-    const phoneStep2 = document.getElementById("phoneStep2");
-    const countryCodeInput = document.getElementById("countryCodeInput");
-    const phoneNumInput = document.getElementById("phoneNumInput");
-    const sendOtpBtn = document.getElementById("sendOtpBtn");
-    const otpInput = document.getElementById("otpInput");
-    const verifyOtpBtn = document.getElementById("verifyOtpBtn");
-    const backToPhoneBtn = document.getElementById("backToPhoneBtn");
 
     // Profile Modal
     const profileModal = document.getElementById("profileModal");
@@ -1007,8 +953,6 @@
     let outgoingCallTargetUid = null;
     let outgoingCallRef = null;
     let outgoingCallCb = null;
-    let recaptchaVerifier = null;
-    let phoneConfirmationResult = null;
     const blockedUids = new Set(JSON.parse(localStorage.getItem("gm_blocked") || "[]"));
 
     function showToast(msg) {
@@ -1036,7 +980,6 @@
       document.getElementById("wHeadline").textContent = t.headline;
       document.getElementById("wSub").textContent = t.sub;
       document.getElementById("googleBtnText").textContent = t.google;
-      document.getElementById("phoneBtnText").textContent = t.phone;
       document.getElementById("guestBtnText").textContent = t.guest;
       document.getElementById("wFooter1").textContent = t.footer1;
       document.getElementById("wFooter2").textContent = t.footer2;
@@ -1175,14 +1118,13 @@
       setStatus("Ready", false);
 
       profileModal.classList.add("hidden");
-      phoneModal.classList.add("hidden");
       welcomeScreen.classList.add("hidden");
       mainApp.classList.remove("hidden");
       showToast(`Welcome ${name}! ID: ${gmId}`);
       return true;
     }
 
-    // ================= 3 AUTH BUTTONS =================
+    // ================= AUTH BUTTONS =================
 
     // 1. Continue with Google
     googleLoginBtn.addEventListener("click", async () => {
@@ -1205,84 +1147,7 @@
       }
     });
 
-    // 2. Continue with Phone Number
-    phoneLoginBtn.addEventListener("click", () => {
-      phoneStep1.style.display = "block";
-      phoneStep2.style.display = "none";
-      otpInput.value = "";
-      phoneModal.classList.remove("hidden");
-    });
-
-    closePhoneBtn.addEventListener("click", () => phoneModal.classList.add("hidden"));
-    backToPhoneBtn.addEventListener("click", () => {
-      phoneStep1.style.display = "block";
-      phoneStep2.style.display = "none";
-    });
-
-    function initRecaptcha() {
-      if (recaptchaVerifier) {
-        try { recaptchaVerifier.clear(); } catch (e) {}
-        recaptchaVerifier = null;
-      }
-      document.getElementById("recaptcha-container").innerHTML = "";
-      recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", {
-        size: "invisible"
-      });
-    }
-
-    sendOtpBtn.addEventListener("click", async () => {
-      const code = countryCodeInput.value.trim();
-      const num = phoneNumInput.value.replace(/\D/g, "");
-      if (!code.startsWith("+") || num.length < 8) {
-        showToast("Sahi mobile number dalein (jaise +91 aur 10 digits)");
-        return;
-      }
-      const fullPhone = code + num;
-      sendOtpBtn.disabled = true;
-      sendOtpBtn.textContent = "Sending OTP...";
-      try {
-        initRecaptcha();
-        phoneConfirmationResult = await auth.signInWithPhoneNumber(fullPhone, recaptchaVerifier);
-        phoneStep1.style.display = "none";
-        phoneStep2.style.display = "block";
-        showToast("OTP bhej diya gaya hai! (Test OTP: 123456)");
-      } catch (err) {
-        console.error("Phone OTP Error:", err);
-        if (err.code === "auth/operation-not-allowed") {
-          alert("Firebase Phone Auth Error (auth/operation-not-allowed): Firebase Console > Authentication > Sign-in method me 'Phone' ko Enable karke Save karein.");
-        } else if (err.code === "auth/unauthorized-domain") {
-          alert("Firebase Domain Error (auth/unauthorized-domain): Authorized domains me 'shah8650149251-create.github.io' check karein.");
-        } else if (err.code === "auth/billing-not-enabled") {
-          alert("Billing Error (auth/billing-not-enabled): Free test ke liye Firebase > Authentication > Phone > 'Phone numbers for testing' me +919389132323 aur OTP 123456 add karein.");
-        } else {
-          alert("Phone OTP Error [" + (err.code || "unknown") + "]: " + (err.message || err));
-        }
-      } finally {
-        sendOtpBtn.disabled = false;
-        sendOtpBtn.textContent = "Send OTP";
-      }
-    });
-
-    verifyOtpBtn.addEventListener("click", async () => {
-      const otp = otpInput.value.replace(/\D/g, "").trim();
-      if (otp.length < 6 || !phoneConfirmationResult) {
-        showToast("6-digit OTP dalein");
-        return;
-      }
-      verifyOtpBtn.disabled = true;
-      verifyOtpBtn.textContent = "Verifying...";
-      try {
-        const res = await phoneConfirmationResult.confirm(otp);
-        await afterFirebaseSignIn(res.user, "phone");
-      } catch (err) {
-        showToast("OTP Verify Error [" + (err.code || "invalid") + "]: Galat OTP, dobara try karein");
-      } finally {
-        verifyOtpBtn.disabled = false;
-        verifyOtpBtn.textContent = "Verify & Login";
-      }
-    });
-
-    // 3. Login as Guest
+    // 2. Login as Guest
     guestLoginBtn.addEventListener("click", async () => {
       guestLoginBtn.disabled = true;
       try {
