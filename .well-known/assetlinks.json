@@ -1,12 +1,8 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "io.github.shah8650149251.globalmeet.randochat",
-      "sha256_cert_fingerprints": [
-        "44:E4:BA:2F:21:14:33:94:B5:CF:C5:4A:AF:28:D8:48:AF:68:84:E6:9C:F8:63:3B:9F:05:A0:A0:94:CF:47:E4"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "randochat.app.com",
+        "sha256_cert_fingerprints": ["44:E4:BA:2F:21:14:33:94:B5:CF:C5:4A:AF:28:D8:48:AF:68:84:E6:9C:F8:63:3B:9F:05:A0:A0:94:CF:47:E4"]
+      }
+    }]
